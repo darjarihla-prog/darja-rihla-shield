@@ -1,0 +1,599 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Darja Rihla Shield 2.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/darjarihla-prog/darja-rihla-shield/issues\n"
+"POT-Creation-Date: 2026-11-25T17:32:38+00:00\n"
+"PO-Revision-Date: 2026-11-25 18:30+0100\n"
+"Last-Translator: Darja Rihla\n"
+"Language-Team: Dutch\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: darja-rihla-shield\n"
+"X-Generator: WP-CLI 2.12.0\n"
+
+#. Plugin Name of the plugin
+#: darja-rihla-shield.php includes/class-admin.php:53 includes/class-admin.php:54 includes/class-admin.php:114
+msgid "Darja Rihla Shield"
+msgstr "Darja Rihla Shield"
+
+#. Plugin URI of the plugin
+#: darja-rihla-shield.php
+msgid "https://github.com/darjarihla-prog/darja-rihla-shield"
+msgstr "https://github.com/darjarihla-prog/darja-rihla-shield"
+
+#. Description of the plugin
+#: darja-rihla-shield.php
+msgid "Defensive security modules for WordPress: hide user names, optional login limiting, security headers, admin hardening and bot defense for Fluent Forms and WPForms (honeypot, minimum fill time, token, domain blocklist, decoys and a 30-day log)."
+msgstr "Defensieve beveiligingsmodules voor WordPress: gebruikersnamen verbergen, optionele inlogbeperking, beveiligingsheaders, verharding van het beheer en bot-verdediging voor Fluent Forms en WPForms (honeypot, minimale invultijd, token, domeinblokkadelijst, lokvogels en een logboek van 30 dagen)."
+
+#. Author of the plugin
+#: darja-rihla-shield.php
+msgid "Darja Rihla"
+msgstr "Darja Rihla"
+
+#. Author URI of the plugin
+#: darja-rihla-shield.php
+msgid "https://darjarihla.com"
+msgstr "https://darjarihla.com"
+
+#: includes/class-admin.php:64 includes/class-admin.php:65 includes/class-admin.php:113
+msgid "Settings"
+msgstr "Instellingen"
+
+#: includes/class-admin.php:73 includes/class-admin.php:74 includes/class-admin.php:353
+msgid "Log"
+msgstr "Logboek"
+
+#: includes/class-admin.php:106 includes/class-admin.php:339
+msgid "You do not have permission to view this page."
+msgstr "Je hebt geen toestemming om deze pagina te bekijken."
+
+#: includes/class-admin.php:116
+msgid "Turn modules on or off here and adjust their settings where needed. Disabled modules do not touch the site. Your theme and functions.php are left alone."
+msgstr "Schakel hier de modules in of uit en pas waar nodig de instellingen aan. Uitgeschakelde onderdelen grijpen niet in op de site. Het thema en functions.php blijven ongemoeid."
+
+#: includes/class-admin.php:121
+msgid "Overview"
+msgstr "Overzicht"
+
+#: includes/class-admin.php:124
+msgid "No modules are loaded."
+msgstr "Er zijn geen modules geladen."
+
+#: includes/class-admin.php:140
+msgid "There are no modules to configure."
+msgstr "Er zijn geen modules om in te stellen."
+
+#: includes/class-admin.php:148
+msgid "Save settings"
+msgstr "Instellingen opslaan"
+
+#: includes/class-admin.php:161
+msgid "On"
+msgstr "Aan"
+
+#: includes/class-admin.php:161 modules/bot-defense/class-module.php:74 modules/harden-admin/class-module.php:77 modules/login-lockout/class-module.php:80 modules/security-headers/class-module.php:51
+msgid "Off"
+msgstr "Uit"
+
+#: includes/class-admin.php:186
+msgid "Module is off, nothing is checked."
+msgstr "Module staat uit, er wordt niet gecontroleerd."
+
+#: includes/class-admin.php:275 includes/class-admin.php:277
+msgid "The extra settings could not be displayed."
+msgstr "De extra instellingen konden niet worden getoond."
+
+#: includes/class-admin.php:352 modules/bot-defense/class-module.php:37
+msgid "Bot defense"
+msgstr "Bot-verdediging"
+
+#: includes/class-admin.php:355
+msgid "Overview of intercepted attempts. IP addresses are personal data. This log is purged automatically after 30 days. Mention this processing in your privacy policy."
+msgstr "Overzicht van onderschepte pogingen. IP-adressen zijn persoonsgegevens. Dit logboek wordt na 30 dagen automatisch gewist. Vermeld deze verwerking in je privacyverklaring."
+
+#: includes/class-admin.php:363
+msgid "Active IP blocks"
+msgstr "Actieve IP-blokkades"
+
+#. translators: 1: local date and time, 2: site time zone
+#: includes/class-admin.php:373
+#, php-format
+msgid "Until %1$s (%2$s)."
+msgstr "Tot %1$s (%2$s)."
+
+#: includes/class-admin.php:384
+msgid "Unblock"
+msgstr "Deblokkeren"
+
+#. translators: %d: number of log rows
+#: includes/class-admin.php:400
+#, php-format
+msgid "%d entry in the log."
+msgid_plural "%d entries in the log."
+msgstr[0] "%d regel in het logboek."
+msgstr[1] "%d regels in het logboek."
+
+#: includes/class-admin.php:406
+msgid "Are you sure you want to clear the whole log?"
+msgstr "Weet je zeker dat je het hele logboek wilt legen?"
+
+#: includes/class-admin.php:408
+msgid "Clear log"
+msgstr "Logboek legen"
+
+#: includes/class-admin.php:416
+msgid "Time"
+msgstr "Tijd"
+
+#: includes/class-admin.php:417
+msgid "IP"
+msgstr "IP"
+
+#: includes/class-admin.php:418
+msgid "Type"
+msgstr "Type"
+
+#: includes/class-admin.php:419
+msgid "Path"
+msgstr "Pad"
+
+#: includes/class-admin.php:420
+msgid "Browser"
+msgstr "Browser"
+
+#: includes/class-admin.php:421
+msgid "Action"
+msgstr "Actie"
+
+#: includes/class-admin.php:427
+msgid "No entries yet. New events will appear here."
+msgstr "Nog geen regels. Nieuwe gebeurtenissen verschijnen hier."
+
+#: includes/class-admin.php:463
+msgid "Reported"
+msgstr "Gemeld"
+
+#: includes/class-admin.php:478
+msgid "Report to AbuseIPDB"
+msgstr "Melden bij AbuseIPDB"
+
+#: includes/class-admin.php:480
+msgid "No key"
+msgstr "Geen sleutel"
+
+#: includes/class-admin.php:512
+msgid "GDPR: do not keep these logs longer than needed. The automatic retention period is 30 days. Include this processing in the privacy policy of the site."
+msgstr "AVG: bewaar deze logs niet langer dan nodig. De automatische termijn is 30 dagen. Neem deze verwerking op in de privacyverklaring van de site."
+
+#: includes/class-admin.php:524
+msgid "The log has been cleared."
+msgstr "Het logboek is geleegd."
+
+#: includes/class-admin.php:527
+msgid "The block has been lifted."
+msgstr "De blokkade is opgeheven."
+
+#: includes/class-admin.php:532
+msgid "The IP address has been reported to AbuseIPDB."
+msgstr "Het IP-adres is gemeld bij AbuseIPDB."
+
+#: includes/class-admin.php:534
+msgid "Reporting to AbuseIPDB failed. Check the API key or try again later."
+msgstr "Melden bij AbuseIPDB is niet gelukt. Controleer de API-sleutel of probeer het later opnieuw."
+
+#: includes/class-logger.php:311
+msgid "Form: honeypot"
+msgstr "Formulier: honeypot"
+
+#: includes/class-logger.php:312
+msgid "Form: too fast"
+msgstr "Formulier: te snel"
+
+#: includes/class-logger.php:313
+msgid "Form: .top link"
+msgstr "Formulier: .top-link"
+
+#: includes/class-logger.php:314
+msgid "Form: disposable email"
+msgstr "Formulier: wegwerpmail"
+
+#: includes/class-logger.php:315
+msgid "Form: missing token"
+msgstr "Formulier: ontbrekend token"
+
+#: includes/class-logger.php:316
+msgid "Decoy: user name"
+msgstr "Lokvogel: gebruikersnaam"
+
+#: includes/class-logger.php:317
+msgid "Decoy: fake login path"
+msgstr "Lokvogel: nep-inlogpad"
+
+#: includes/class-logger.php:318
+msgid "Decoy: hidden link"
+msgstr "Lokvogel: verborgen link"
+
+#: includes/class-logger.php:319
+msgid "Enumeration"
+msgstr "Enumeratie"
+
+#: includes/class-logger.php:320
+msgid "IP block set"
+msgstr "IP-blokkade ingesteld"
+
+#: includes/class-logger.php:321
+msgid "AbuseIPDB: high score"
+msgstr "AbuseIPDB: hoge score"
+
+#: includes/class-logger.php:322
+msgid "AbuseIPDB: reported"
+msgstr "AbuseIPDB: gemeld"
+
+#: modules/bot-defense/class-decoys.php:193
+msgid "Session check"
+msgstr "Sessiecontrole"
+
+#: modules/bot-defense/class-form-spam.php:63
+msgid "Website (leave this field empty)"
+msgstr "Website (laat dit veld leeg)"
+
+#: modules/bot-defense/class-form-spam.php:137
+msgid "Form not sent"
+msgstr "Formulier niet verzonden"
+
+#: modules/bot-defense/class-form-spam.php:268
+msgid "This form could not be sent. Please check your details and try again."
+msgstr "Dit formulier kon niet worden verzonden. Controleer je gegevens en probeer het opnieuw."
+
+#. translators: 1: hours, 2: reason
+#: modules/bot-defense/class-ip-block.php:93
+#, php-format
+msgid "Blocked for %1$d hours (%2$s)."
+msgstr "Blokkade van %1$d uur (%2$s)."
+
+#: modules/bot-defense/class-module.php:44
+msgid "Intercepts form spam and decoy hits, keeps a log and can block IP addresses temporarily. Form spam checks and decoys are on by default; they only log and reject. IP blocking is off by default."
+msgstr "Onderschept formulierspam en lokvogels, houdt een logboek bij en kan IP-adressen tijdelijk blokkeren. Formulierspam en lokvogels staan standaard aan en leggen alleen vast plus weigeren de inzending. IP-blokkering staat standaard uit."
+
+#: modules/bot-defense/class-module.php:75
+msgid "No form or decoy checks are running."
+msgstr "Er wordt geen formulier- of lokvogelcontrole uitgevoerd."
+
+#: modules/bot-defense/class-module.php:80
+msgid "form spam on"
+msgstr "formulierspam aan"
+
+#: modules/bot-defense/class-module.php:80
+msgid "form spam off"
+msgstr "formulierspam uit"
+
+#: modules/bot-defense/class-module.php:81
+msgid "decoys on"
+msgstr "lokvogels aan"
+
+#: modules/bot-defense/class-module.php:81
+msgid "decoys off"
+msgstr "lokvogels uit"
+
+#: modules/bot-defense/class-module.php:82
+msgid "IP blocking on"
+msgstr "IP-blokkering aan"
+
+#: modules/bot-defense/class-module.php:82
+msgid "IP blocking off"
+msgstr "IP-blokkering uit"
+
+#: modules/bot-defense/class-module.php:86 modules/harden-admin/class-module.php:84 modules/login-lockout/class-module.php:87
+msgid "Active"
+msgstr "Actief"
+
+#. translators: %s: comma separated list of security plugin names
+#: modules/bot-defense/class-module.php:102
+#, php-format
+msgid "Another security plugin with login blocking is active (%s). Leave IP blocking in this module off unless you deliberately want an extra, site-wide block after a decoy or form spam hit."
+msgstr "Er is al een andere beveiligingsplugin met loginblokkades actief (%s). Laat IP-blokkering in deze module uit, tenzij je bewust een extra, sitebrede blokkade wilt na een lokvogel of formulierspam."
+
+#: modules/bot-defense/class-module.php:111
+msgid "This request carries reverse proxy or CDN headers. Behind a proxy, REMOTE_ADDR can be the proxy address, so every visitor would share one IP. Do not turn on IP blocking until the darja_rihla_shield_client_ip filter returns the real visitor IP."
+msgstr "Dit verzoek bevat headers van een reverse proxy of CDN. Achter een proxy kan REMOTE_ADDR het adres van de proxy zijn, waardoor alle bezoekers hetzelfde IP delen. Zet IP-blokkering pas aan als de filter darja_rihla_shield_client_ip het echte IP van de bezoeker teruggeeft."
+
+#: modules/bot-defense/class-module.php:117
+msgid "IP addresses in the log are personal data. Entries are deleted automatically after 30 days. Mention this processing in your privacy policy."
+msgstr "IP-adressen in het logboek zijn persoonsgegevens. Regels worden na 30 dagen automatisch verwijderd. Vermeld deze verwerking in je privacyverklaring."
+
+#. translators: %s: log page URL
+#: modules/bot-defense/class-module.php:155
+#, php-format
+msgid "You can find the log under <a href=\"%s\">Darja Rihla Shield, Log</a>."
+msgstr "Het logboek vind je onder <a href=\"%s\">Darja Rihla Shield, Logboek</a>."
+
+#: modules/bot-defense/class-module.php:163
+msgid "Form spam"
+msgstr "Formulier-spam"
+
+#: modules/bot-defense/class-module.php:164
+msgid "Intercept form spam"
+msgstr "Formulier-spam onderscheppen"
+
+#: modules/bot-defense/class-module.php:165
+msgid "Adds a hidden honeypot, a signed token and a minimum fill time to Fluent Forms and WPForms. Submissions with a link to a .top domain or a known disposable email domain are rejected with a friendly error message."
+msgstr "Voegt een verborgen honeypot, een ondertekend token en een minimale invultijd toe aan Fluent Forms en WPForms. Inzendingen met een link naar een .top-domein of een bekend wegwerp-maildomein worden geweigerd, met een vriendelijke foutmelding."
+
+#: modules/bot-defense/class-module.php:167
+msgid "Minimum fill time in seconds"
+msgstr "Minimale invultijd in seconden"
+
+#: modules/bot-defense/class-module.php:170
+msgid "Reject submissions without a valid form token"
+msgstr "Inzendingen zonder geldig formuliertoken weigeren"
+
+#: modules/bot-defense/class-module.php:171
+msgid "Bots that post straight to the form endpoint never load the form and have no token. Turn this off only if a form type (for example a conversational or multi-step form) does not print the hidden fields."
+msgstr "Bots die direct naar het formulier-endpoint posten, laden het formulier nooit en hebben dus geen token. Zet dit alleen uit als een formuliertype (bijvoorbeeld een conversational of meerstappenformulier) de verborgen velden niet toont."
+
+#: modules/bot-defense/class-module.php:172
+msgid "Reject links to .top domains"
+msgstr "Links naar .top-domeinen weigeren"
+
+#: modules/bot-defense/class-module.php:174
+msgid "Disposable email domains (one per line)"
+msgstr "Wegwerp-maildomeinen (een per regel)"
+
+#: modules/bot-defense/class-module.php:176
+msgid "A name without a dot (such as pokamail) matches every TLD. A trailing asterisk (such as avtovoz-av*) is a prefix. You can extend or shorten this list yourself."
+msgstr "Een naam zonder punt (zoals pokamail) geldt voor elk bijbehorend TLD. Een ster aan het eind (zoals avtovoz-av*) is een voorvoegsel. Deze lijst kun je zelf aanvullen of inkorten."
+
+#: modules/bot-defense/class-module.php:179
+msgid "Decoys"
+msgstr "Lokvogels"
+
+#: modules/bot-defense/class-module.php:180
+msgid "Enable decoys"
+msgstr "Lokvogels aanzetten"
+
+#: modules/bot-defense/class-module.php:181
+msgid "A login attempt with a decoy user name, a visit to the fake login path or following the hidden link is logged. Enumeration through ?author= or /wp-json/wp/v2/users is logged too. Real accounts are never treated as decoys. Both paths are listed as Disallow in robots.txt. The hidden link path is generated randomly on activation."
+msgstr "Een inlogpoging met een lokgebruikersnaam, een bezoek aan het nep-inlogpad of het volgen van de verborgen link wordt vastgelegd. Ook enumeratie via ?author= of /wp-json/wp/v2/users telt mee. Echte accounts worden nooit als lokvogel gezien. De paden staan in robots.txt op Disallow. Het pad van de verborgen link wordt bij activeren willekeurig gekozen."
+
+#: modules/bot-defense/class-module.php:183
+msgid "Decoy user names (one per line)"
+msgstr "Lokgebruikersnamen (een per regel)"
+
+#: modules/bot-defense/class-module.php:187
+msgid "Fake login path"
+msgstr "Nep-inlogpad"
+
+#: modules/bot-defense/class-module.php:191
+msgid "Hidden link path"
+msgstr "Pad van de verborgen link"
+
+#: modules/bot-defense/class-module.php:195
+msgid "IP blocking"
+msgstr "IP-blokkering"
+
+#: modules/bot-defense/class-module.php:196
+msgid "Block flagged IP addresses site-wide"
+msgstr "Gemarkeerde IP-adressen sitebreed blokkeren"
+
+#: modules/bot-defense/class-module.php:197
+msgid "Off by default. When on, a flagged IP gets a 403 on the whole site for 24 hours (adjustable). Only REMOTE_ADDR is used, not X-Forwarded-For. Logged-in administrators are never blocked. Only strong signals lead to a block: the honeypot, a decoy user name and the decoy paths. Leave this off when another security plugin already blocks, or when the site runs behind a proxy or CDN."
+msgstr "Standaard uit. Als dit aan staat, krijgt een gemarkeerd IP 24 uur (aanpasbaar) een 403 op de hele site. Alleen REMOTE_ADDR wordt gebruikt, niet X-Forwarded-For. Ingelogde beheerders worden nooit geblokkeerd. Alleen sterke signalen leiden tot een blokkade: de honeypot, een lokgebruikersnaam en de lokpaden. Laat dit uit als een andere beveiligingsplugin al blokkeert, of als de site achter een proxy of CDN staat."
+
+#: modules/bot-defense/class-module.php:199
+msgid "Block duration in hours"
+msgstr "Duur van de blokkade in uren"
+
+#: modules/bot-defense/class-module.php:203
+msgid "Allowlist (one IP per line)"
+msgstr "Toegestane IP-adressen (een per regel)"
+
+#: modules/bot-defense/class-module.php:205
+msgid "These addresses are never blocked. IPv4 CIDR such as 192.168.1.0/24 is allowed too."
+msgstr "Deze adressen worden nooit geblokkeerd. IPv4-CIDR zoals 192.168.1.0/24 mag ook."
+
+#: modules/bot-defense/class-module.php:208
+msgid "AbuseIPDB"
+msgstr "AbuseIPDB"
+
+#: modules/bot-defense/class-module.php:209
+msgid "Optional and off by default. With an API key you can report an IP from the log, or report clear decoy and spam hits automatically. An optional score lookup enriches the log. Failed requests are ignored silently."
+msgstr "Optioneel en standaard uit. Met een API-sleutel kun je vanaf het logboek een IP melden, of automatisch laten melden bij duidelijke lokvogel- en spampogingen. Een optionele scorecheck verrijkt het logboek. Mislukte verzoeken worden stil genegeerd."
+
+#: modules/bot-defense/class-module.php:211
+msgid "API key"
+msgstr "API-sleutel"
+
+#: modules/bot-defense/class-module.php:212
+msgid "Paste a key here"
+msgstr "Plak hier een sleutel"
+
+#. translators: %s: masked key
+#: modules/bot-defense/class-module.php:215
+#, php-format
+msgid "A key is already stored: %s. Leave the field empty to keep it, or paste a new key."
+msgstr "Er staat al een sleutel opgeslagen: %s. Laat het veld leeg om die te houden, of plak een nieuwe sleutel."
+
+#: modules/bot-defense/class-module.php:218
+msgid "Delete stored key"
+msgstr "Opgeslagen sleutel verwijderen"
+
+#: modules/bot-defense/class-module.php:221
+msgid "Report clear hits automatically"
+msgstr "Automatisch melden bij duidelijke treffers"
+
+#: modules/bot-defense/class-module.php:222
+msgid "Look up the score of a flagged IP"
+msgstr "Score van een gemarkeerd IP opzoeken"
+
+#: modules/bot-defense/class-module.php:224
+msgid "Score threshold (0-100)"
+msgstr "Drempel voor de score (0-100)"
+
+#. translators: %d: abuse confidence score
+#: modules/bot-defense/class-module.php:246
+#, php-format
+msgid "Score %d."
+msgstr "Score %d."
+
+#: modules/harden-admin/class-module.php:23
+msgid "Harden admin"
+msgstr "Beheer verharden"
+
+#: modules/harden-admin/class-module.php:30
+msgid "Disables the file editor in the dashboard, hides the WordPress version in the generator meta tag and in ?ver= on core assets, and disables XML-RPC. Theme and plugin assets with their own ?ver are left alone."
+msgstr "Zet de bestandseditor in het dashboard uit, verbergt de WordPress-versie in de generator-meta en in ?ver= op core-assets, en zet XML-RPC uit. Assets van thema's en plugins met een eigen ?ver blijven ongemoeid."
+
+#: modules/harden-admin/class-module.php:78
+msgid "File editor, version info and XML-RPC stay as WordPress ships them."
+msgstr "Bestandseditor, versie-info en XML-RPC blijven zoals WordPress ze standaard levert."
+
+#: modules/harden-admin/class-module.php:85
+msgid "File editor off, WP version hidden on core assets, XML-RPC off."
+msgstr "Bestandseditor uit, WP-versie verborgen op core-assets, XML-RPC uit."
+
+#: modules/hide-users/class-module.php:23
+msgid "Hide user names"
+msgstr "Gebruikersnamen verbergen"
+
+#: modules/hide-users/class-module.php:30
+msgid "Hides login names from visitors who are not logged in. Closes the REST users endpoints, blocks enumeration through ?author=, redirects author archives to the home page and disables the user sitemap of WordPress and Rank Math. author_name and author_url are removed from oEmbed. Logged-in administrators, the block editor, WooCommerce and Rank Math keep working."
+msgstr "Verbergt inlognamen voor bezoekers die niet zijn ingelogd. Dit sluit de REST-users-endpoints, blokkeert enumeratie via ?author=, stuurt auteurarchieven naar de homepage en zet de gebruikerssitemap van WordPress en Rank Math uit. Ook author_url in oEmbed wordt weggelaten. Ingelogde beheerders, de blokeditor, WooCommerce en Rank Math blijven werken."
+
+#: modules/hide-users/class-module.php:110 modules/hide-users/class-module.php:141
+msgid "Could not check"
+msgstr "Kon niet controleren"
+
+#: modules/hide-users/class-module.php:111
+msgid "The check function is not available."
+msgstr "De controlefunctie is niet beschikbaar."
+
+#: modules/hide-users/class-module.php:142
+msgid "The internal check returned no valid status. Verify with curl or a private browser window."
+msgstr "De interne controle gaf geen geldige status. Controleer daarna met curl of een venster zonder inlog."
+
+#: modules/hide-users/class-module.php:160
+msgid "Protected"
+msgstr "Afgeschermd"
+
+#. translators: %d: HTTP status code
+#: modules/hide-users/class-module.php:163
+#, php-format
+msgid "Logged out, /wp-json/wp/v2/users returns HTTP %d."
+msgstr "Uitgelogd geeft /wp-json/wp/v2/users HTTP %d."
+
+#: modules/hide-users/class-module.php:172
+msgid "Not protected"
+msgstr "Niet afgeschermd"
+
+#: modules/hide-users/class-module.php:173
+msgid "The user list is still public. Clear the cache of your host or cache plugin first and check again."
+msgstr "De gebruikerslijst is nog openbaar. Leeg eerst de cache van je host of cache-plugin en controleer opnieuw."
+
+#: modules/hide-users/class-module.php:179
+msgid "Unexpected response"
+msgstr "Onverwachte reactie"
+
+#. translators: %d: HTTP status code
+#: modules/hide-users/class-module.php:182
+#, php-format
+msgid "The check received HTTP %d."
+msgstr "De controle kreeg HTTP %d."
+
+#: modules/login-lockout/class-module.php:26
+msgid "Login protection"
+msgstr "Inlogbeveiliging"
+
+#: modules/login-lockout/class-module.php:33
+msgid "Limits failed logins per IP address, including XML-RPC and REST authentication. The error message does not reveal whether a user name exists. A lockout always expires automatically. The IP comes from REMOTE_ADDR; X-Forwarded-For is not trusted."
+msgstr "Beperkt mislukte logins per IP-adres, ook via XML-RPC en REST-authenticatie. De foutmelding verraadt niet of een gebruikersnaam bestaat. Een blokkade verloopt altijd automatisch. Het IP komt uit REMOTE_ADDR; X-Forwarded-For wordt niet vertrouwd."
+
+#. translators: 1: attempts, 2: window minutes, 3: lockout minutes
+#: modules/login-lockout/class-module.php:59
+#, php-format
+msgid "At most %1$d attempts per %2$d minutes, then a %3$d minute lockout."
+msgstr "Maximaal %1$d pogingen per %2$d minuten, daarna %3$d minuten blokkade."
+
+#: modules/login-lockout/class-module.php:68
+msgid "Overlap"
+msgstr "Overlap"
+
+#. translators: %s: comma separated list of security plugin names
+#: modules/login-lockout/class-module.php:71
+#, php-format
+msgid "Already handled by %s. Two lockout systems at once can be stricter than intended."
+msgstr "Dit doet %s al. Twee blokkadesystemen tegelijk kunnen strenger uitpakken dan bedoeld."
+
+#. translators: %s: comma separated list of security plugin names
+#: modules/login-lockout/class-module.php:101
+#, php-format
+msgid "%s is active and already limits logins. This module is therefore off by default. Only turn it on if you deliberately do not use the login limit in that plugin, otherwise both plugins can reinforce each other."
+msgstr "%s is actief en beperkt al mislukte logins. Deze module staat daarom standaard uit. Zet hem alleen aan als je de loginbeperking in die plugin bewust niet gebruikt, anders kunnen beide plugins elkaar versterken."
+
+#: modules/login-lockout/class-module.php:106
+msgid "A lockout expires on its own. If you do lock yourself out, rename the folder wp-content/plugins/darja-rihla-shield to darja-rihla-shield.off over SFTP and log in. Then rename the folder back and adjust the settings."
+msgstr "Een blokkade verloopt vanzelf. Sluit je jezelf toch buiten, hernoem dan via sftp de map wp-content/plugins/darja-rihla-shield naar darja-rihla-shield.off en log daarna in. Daarna kun je de map terugzetten en de instellingen aanpassen."
+
+#: modules/login-lockout/class-module.php:121
+msgid "Failed attempts"
+msgstr "Mislukte pogingen"
+
+#: modules/login-lockout/class-module.php:125
+msgid "Time window in minutes"
+msgstr "Tijdvak in minuten"
+
+#: modules/login-lockout/class-module.php:129
+msgid "Lockout in minutes"
+msgstr "Blokkade in minuten"
+
+#: modules/login-lockout/class-module.php:132
+msgid "Default: 5 attempts per 15 minutes, then a 30 minute lockout. A lockout is never permanent."
+msgstr "Standaard: 5 pogingen per 15 minuten, daarna 30 minuten blokkade. De blokkade is nooit permanent."
+
+#: modules/login-lockout/class-module.php:404
+msgid "The combination of user name and password is incorrect."
+msgstr "De combinatie van gebruikersnaam en wachtwoord is onjuist."
+
+#: modules/login-lockout/class-module.php:411
+msgid "Too many failed attempts. Please try again later."
+msgstr "Te veel mislukte pogingen. Probeer het later opnieuw."
+
+#: modules/security-headers/class-module.php:23
+msgid "Security headers"
+msgstr "Beveiligingsheaders"
+
+#: modules/security-headers/class-module.php:30
+msgid "Sends X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy (camera, microphone and geolocation off). No CSP is sent, so ad, consent and analytics scripts keep working. Existing headers are not duplicated."
+msgstr "Stuurt X-Content-Type-Options, X-Frame-Options, Referrer-Policy en Permissions-Policy (camera, microfoon en geolocatie uit). Er gaat geen CSP mee, zodat advertentie-, cookie- en analysescripts blijven werken. Bestaande headers worden niet dubbel gezet."
+
+#: modules/security-headers/class-module.php:52
+msgid "This module sends no extra headers."
+msgstr "Er worden geen extra headers door deze module gezet."
+
+#: modules/security-headers/class-module.php:59
+msgid "Including HSTS"
+msgstr "Inclusief HSTS"
+
+#: modules/security-headers/class-module.php:60
+msgid "Standard headers plus HSTS on HTTPS. No CSP."
+msgstr "Standaardheaders plus HSTS voor HTTPS. Geen CSP."
+
+#: modules/security-headers/class-module.php:66
+msgid "Without HSTS"
+msgstr "Zonder HSTS"
+
+#: modules/security-headers/class-module.php:67
+msgid "Standard headers on, HSTS off, no CSP."
+msgstr "Standaardheaders aan, HSTS uit, geen CSP."
+
+#: modules/security-headers/class-module.php:81
+msgid "Enable HSTS (HTTPS only)"
+msgstr "HSTS aanzetten (alleen HTTPS)"
+
+#: modules/security-headers/class-module.php:84
+msgid "HSTS tells browsers to use HTTPS only. Turn it on only when the whole site is reliably available over HTTPS. Enabling it by mistake can lock visitors out for a while, which is why it is off by default. There is deliberately no CSP, because a strict CSP easily breaks ad, consent and analytics scripts."
+msgstr "HSTS laat de browser alleen nog HTTPS gebruiken. Zet dit alleen aan als de hele site betrouwbaar via HTTPS bereikbaar is. Verkeerd aanzetten kan bezoekers tijdelijk buitensluiten. Daarom staat HSTS standaard uit. Er is bewust geen CSP, omdat een strikte CSP snel advertentie-, cookie- en analysescripts breekt."

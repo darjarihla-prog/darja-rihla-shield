@@ -1,0 +1,437 @@
+/* Darja Rihla Shield admin styles: calm, dark blue and gold. Loaded only on the plugin's own pages. */
+
+.darja-rihla-admin {
+	--dr-navy: #16202b;
+	--dr-navy-soft: #1e2a36;
+	--dr-ink: #14222e;
+	--dr-muted: #566671;
+	--dr-gold: #c9a85e;
+	--dr-gold-deep: #a8883e;
+	--dr-shell: #e9edf1;
+	--dr-surface: #ffffff;
+	--dr-ok: #127f50;
+	--dr-alert: #8a3b1c;
+	--dr-radius: 16px;
+	max-width: 880px;
+	margin-top: 12px;
+	color: var(--dr-ink);
+}
+
+.darja-rihla-admin .darja-rihla-hero {
+	background: var(--dr-navy);
+	color: #eef4f8;
+	padding: 28px 32px 26px;
+	border-radius: var(--dr-radius);
+	border-bottom: 3px solid var(--dr-gold);
+	box-shadow: 0 14px 38px rgba(16, 33, 46, 0.12);
+}
+
+.darja-rihla-admin .darja-rihla-eyebrow {
+	margin: 0 0 8px;
+	font-size: 11px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--dr-gold);
+}
+
+.darja-rihla-admin .darja-rihla-hero h1 {
+	margin: 0 0 10px;
+	padding: 0;
+	color: #eef4f8;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 32px;
+	font-weight: 400;
+	line-height: 1.15;
+}
+
+.darja-rihla-admin .darja-rihla-lead {
+	margin: 0;
+	max-width: 40em;
+	color: rgba(238, 244, 248, 0.78);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.darja-rihla-admin .darja-rihla-status,
+.darja-rihla-admin .darja-rihla-card {
+	background: var(--dr-surface);
+	border: 1px solid rgba(20, 34, 46, 0.10);
+	border-radius: var(--dr-radius);
+	box-shadow: 0 4px 14px rgba(16, 33, 46, 0.06);
+}
+
+.darja-rihla-admin .darja-rihla-status {
+	margin: 20px 0;
+	padding: 20px 24px 16px;
+}
+
+.darja-rihla-admin .darja-rihla-status h2,
+.darja-rihla-admin .darja-rihla-card h2 {
+	margin: 0 0 8px;
+	padding: 0;
+	color: var(--dr-ink);
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 20px;
+	font-weight: 400;
+}
+
+.darja-rihla-admin .darja-rihla-status-list {
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.darja-rihla-admin .darja-rihla-status-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	padding: 12px 0;
+	border-top: 1px solid rgba(20, 34, 46, 0.08);
+}
+
+.darja-rihla-admin .darja-rihla-status-title {
+	font-weight: 600;
+	margin-right: 4px;
+}
+
+.darja-rihla-admin .darja-rihla-status-detail {
+	flex-basis: 100%;
+	margin: 0;
+	color: var(--dr-muted);
+	font-size: 13px;
+}
+
+.darja-rihla-admin .darja-rihla-pill {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 11px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	border: 1px solid transparent;
+}
+
+.darja-rihla-admin .darja-rihla-pill.is-on,
+.darja-rihla-admin .darja-rihla-pill.is-ok {
+	background: #f2f8ec;
+	color: var(--dr-ok);
+	border-color: rgba(18, 127, 80, 0.22);
+}
+
+.darja-rihla-admin .darja-rihla-pill.is-off {
+	background: var(--dr-shell);
+	color: var(--dr-muted);
+	border-color: rgba(20, 34, 46, 0.10);
+}
+
+.darja-rihla-admin .darja-rihla-pill.is-alert {
+	background: #fbf2e9;
+	color: var(--dr-alert);
+	border-color: rgba(138, 59, 28, 0.18);
+}
+
+.darja-rihla-admin .darja-rihla-modules {
+	display: grid;
+	gap: 16px;
+}
+
+.darja-rihla-admin .darja-rihla-card {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 16px;
+	padding: 22px 24px;
+}
+
+.darja-rihla-admin .darja-rihla-card-top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.darja-rihla-admin .darja-rihla-card-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.darja-rihla-admin .darja-rihla-card p {
+	margin: 0;
+	color: var(--dr-muted);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.darja-rihla-admin .darja-rihla-notice {
+	margin: 0;
+	padding: 10px 14px;
+	background: #fbf2e9;
+	border: 1px solid rgba(138, 59, 28, 0.18);
+	border-radius: 10px;
+	color: var(--dr-alert);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.darja-rihla-admin .darja-rihla-fields {
+	display: grid;
+	gap: 10px;
+	padding-top: 4px;
+	border-top: 1px solid rgba(20, 34, 46, 0.08);
+}
+
+.darja-rihla-admin .darja-rihla-field-row {
+	display: grid;
+	grid-template-columns: minmax(140px, 220px) 140px;
+	align-items: center;
+	gap: 12px;
+}
+
+.darja-rihla-admin .darja-rihla-field-row label {
+	color: var(--dr-ink);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.darja-rihla-admin .darja-rihla-field-row input[type="number"] {
+	width: 140px;
+	max-width: 100%;
+	border: 1px solid rgba(20, 34, 46, 0.16);
+	border-radius: 8px;
+	padding: 6px 8px;
+	color: var(--dr-ink);
+}
+
+.darja-rihla-admin .darja-rihla-field-row input[type="number"]:focus {
+	border-color: var(--dr-gold-deep);
+	box-shadow: 0 0 0 3px rgba(201, 168, 94, 0.28);
+	outline: none;
+}
+
+.darja-rihla-admin .darja-rihla-help {
+	margin: 4px 0 0;
+	color: var(--dr-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.darja-rihla-admin .darja-rihla-check {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0;
+	color: var(--dr-ink);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.darja-rihla-admin .darja-rihla-check input[type="checkbox"] {
+	margin-top: 2px;
+}
+
+.darja-rihla-admin .darja-rihla-switch {
+	position: relative;
+	display: inline-flex;
+	flex-shrink: 0;
+	width: 48px;
+	height: 28px;
+	margin-top: 4px;
+}
+
+.darja-rihla-admin .darja-rihla-switch input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	width: 48px;
+	height: 28px;
+	margin: 0;
+	cursor: pointer;
+	z-index: 2;
+}
+
+.darja-rihla-admin .darja-rihla-slider {
+	position: absolute;
+	inset: 0;
+	background: #c5ced4;
+	border-radius: 999px;
+	transition: background 160ms ease;
+}
+
+.darja-rihla-admin .darja-rihla-slider::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 22px;
+	height: 22px;
+	background: #fff;
+	border-radius: 50%;
+	box-shadow: 0 1px 3px rgba(16, 33, 46, 0.25);
+	transition: transform 160ms ease;
+}
+
+.darja-rihla-admin .darja-rihla-switch input[type="checkbox"]:checked + .darja-rihla-slider {
+	background: var(--dr-gold);
+}
+
+.darja-rihla-admin .darja-rihla-switch input[type="checkbox"]:checked + .darja-rihla-slider::after {
+	transform: translateX(20px);
+}
+
+.darja-rihla-admin .darja-rihla-switch input[type="checkbox"]:focus + .darja-rihla-slider {
+	box-shadow: 0 0 0 3px rgba(201, 168, 94, 0.35);
+}
+
+.darja-rihla-admin .submit {
+	margin-top: 18px;
+	padding: 0;
+}
+
+.darja-rihla-admin .submit .button-primary {
+	background: var(--dr-navy);
+	border-color: var(--dr-navy);
+	color: #eef4f8;
+	border-radius: 8px;
+	padding: 4px 16px;
+	box-shadow: none;
+	text-shadow: none;
+}
+
+.darja-rihla-admin .submit .button-primary:hover,
+.darja-rihla-admin .submit .button-primary:focus {
+	background: var(--dr-navy-soft);
+	border-color: var(--dr-gold-deep);
+	color: #eef4f8;
+	box-shadow: 0 0 0 1px var(--dr-gold);
+}
+
+.darja-rihla-admin .notice {
+	margin: 16px 0 0;
+}
+
+#adminmenu .toplevel_page_darja-rihla.current .wp-menu-image img,
+#adminmenu .toplevel_page_darja-rihla .wp-menu-image img {
+	padding-top: 6px;
+	opacity: 0.95;
+}
+
+@media (max-width: 782px) {
+	.darja-rihla-admin .darja-rihla-card-top,
+	.darja-rihla-admin .darja-rihla-field-row {
+		grid-template-columns: 1fr;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+
+.darja-rihla-admin .darja-rihla-notice.is-info {
+	background: #eef4f8;
+	border-color: rgba(20, 34, 46, 0.12);
+	color: var(--dr-ink);
+}
+
+.darja-rihla-admin .darja-rihla-subhead {
+	margin: 14px 0 4px;
+	padding: 0;
+	color: var(--dr-ink);
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 16px;
+	font-weight: 400;
+}
+
+.darja-rihla-admin .darja-rihla-field-stack {
+	display: grid;
+	gap: 6px;
+}
+
+.darja-rihla-admin .darja-rihla-field-stack label,
+.darja-rihla-admin .darja-rihla-field-row-wide label {
+	color: var(--dr-ink);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.darja-rihla-admin .darja-rihla-field-row-wide {
+	grid-template-columns: minmax(140px, 220px) minmax(180px, 1fr);
+}
+
+.darja-rihla-admin textarea,
+.darja-rihla-admin .darja-rihla-field-row input[type="text"] {
+	width: 100%;
+	max-width: 420px;
+	border: 1px solid rgba(20, 34, 46, 0.16);
+	border-radius: 8px;
+	padding: 6px 8px;
+	color: var(--dr-ink);
+	font-family: Consolas, Menlo, Monaco, monospace;
+	font-size: 13px;
+}
+
+.darja-rihla-admin textarea:focus,
+.darja-rihla-admin .darja-rihla-field-row input[type="text"]:focus {
+	border-color: var(--dr-gold-deep);
+	box-shadow: 0 0 0 3px rgba(201, 168, 94, 0.28);
+	outline: none;
+}
+
+.darja-rihla-admin .darja-rihla-log-card {
+	margin-top: 20px;
+}
+
+.darja-rihla-admin .darja-rihla-log-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.darja-rihla-admin .darja-rihla-table-wrap {
+	overflow-x: auto;
+}
+
+.darja-rihla-admin .darja-rihla-log-table th,
+.darja-rihla-admin .darja-rihla-log-table td {
+	vertical-align: top;
+	font-size: 13px;
+}
+
+.darja-rihla-admin .darja-rihla-log-path,
+.darja-rihla-admin .darja-rihla-log-ua {
+	max-width: 220px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.darja-rihla-admin .darja-rihla-log-detail {
+	margin-top: 4px;
+	color: var(--dr-muted);
+	font-size: 12px;
+}
+
+.darja-rihla-admin .darja-rihla-muted {
+	color: var(--dr-muted);
+	font-size: 12px;
+}
+
+.darja-rihla-admin .darja-rihla-inline-form {
+	margin: 0;
+}
+
+.darja-rihla-admin .darja-rihla-hero + .darja-rihla-notice {
+	margin-top: 20px;
+}
+
+#adminmenu .toplevel_page_darja-rihla-shield.current .wp-menu-image img,
+#adminmenu .toplevel_page_darja-rihla-shield .wp-menu-image img {
+	padding-top: 6px;
+	opacity: 0.95;
+}
+
+@media (max-width: 782px) {
+	.darja-rihla-admin .darja-rihla-field-row-wide {
+		grid-template-columns: 1fr;
+	}
+}

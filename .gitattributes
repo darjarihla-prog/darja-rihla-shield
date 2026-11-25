@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.mo binary
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/bin export-ignore
+/assets/screenshots export-ignore
