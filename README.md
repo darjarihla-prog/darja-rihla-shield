@@ -115,6 +115,16 @@ This plugin only observes, rejects and temporarily blocks requests to your own s
 * Translations: English source strings with the text domain `darja-rihla-shield`, Dutch (`nl_NL`) included in `languages/`. Regenerate the template with `wp i18n make-pot . languages/darja-rihla-shield.pot`.
 * Build a release zip with `bin/build-zip.sh`; it writes to `dist-release/`.
 
+## Feedback and support
+
+Feedback is welcome. Let me know what works on your site, what is missing, and which plugins it conflicts with:
+
+* **Ideas, questions and general feedback:** [GitHub Discussions](https://github.com/darjarihla-prog/darja-rihla-shield/discussions)
+* **Bugs:** [GitHub Issues](https://github.com/darjarihla-prog/darja-rihla-shield/issues)
+* **Security problems:** never in a public issue or discussion. Report them privately, see [SECURITY.md](SECURITY.md).
+
+This plugin is provided as is, without warranty. Replies are given when time allows.
+
 ## Nederlands (kort)
 
 Darja Rihla Shield is een defensieve beveiligingsplugin voor WordPress. De plugin verbergt gebruikersnamen, stuurt beveiligingsheaders, verhardt het beheer en beschermt Fluent Forms en WPForms tegen spam met een honeypot, een ondertekend token, een minimale invultijd, een .top-regel en een lijst met wegwerp-maildomeinen. Lokvogels en enumeratie worden vastgelegd in een logboek dat na 30 dagen automatisch wordt gewist. IP-blokkering en AbuseIPDB staan standaard uit.
