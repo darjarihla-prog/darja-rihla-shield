@@ -47,6 +47,68 @@ class Darja_Rihla_Shield_IP {
 	}
 
 	/**
+	 * Masks an IP for log storage: last IPv4 octet becomes 0, IPv6 keeps the /64 prefix.
+	 *
+	 * @param string $ip
+	 * @return string
+	 */
+	public static function mask( $ip ) {
+		if ( ! is_string( $ip ) || '' === $ip ) {
+			return '0.0.0.0';
+		}
+
+		if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
+			$parts = explode( '.', $ip );
+			if ( 4 !== count( $parts ) ) {
+				return '0.0.0.0';
+			}
+			$parts[3] = '0';
+
+			return implode( '.', $parts );
+		}
+
+		if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+			$packed = inet_pton( $ip );
+			if ( false === $packed || 16 !== strlen( $packed ) ) {
+				return '::';
+			}
+			$packed = substr( $packed, 0, 8 ) . str_repeat( "\0", 8 );
+			$masked = inet_ntop( $packed );
+
+			return is_string( $masked ) ? $masked : '::';
+		}
+
+		return '0.0.0.0';
+	}
+
+	/**
+	 * Whether an address looks like a masked log value.
+	 *
+	 * @param string $ip
+	 * @return bool
+	 */
+	public static function is_masked( $ip ) {
+		if ( ! is_string( $ip ) || '' === $ip ) {
+			return false;
+		}
+
+		if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
+			return '.0' === substr( $ip, -2 );
+		}
+
+		if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+			$packed = inet_pton( $ip );
+			if ( false === $packed || 16 !== strlen( $packed ) ) {
+				return false;
+			}
+
+			return str_repeat( "\0", 8 ) === substr( $packed, 8 );
+		}
+
+		return false;
+	}
+
+	/**
 	 * Whether the current request carries typical reverse proxy or CDN headers.
 	 * Used for an admin warning: behind a proxy, REMOTE_ADDR may be the proxy itself.
 	 *

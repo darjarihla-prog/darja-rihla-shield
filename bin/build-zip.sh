@@ -14,7 +14,8 @@ done
 mkdir -p "$STAGE/darja-rihla-shield" "$OUT"
 cd "$ROOT"
 tar --exclude=.git --exclude=dist-release --exclude=bin --exclude=assets/screenshots \
-	--exclude=.gitignore --exclude=.gitattributes -cf - . | tar -xf - -C "$STAGE/darja-rihla-shield"
+	--exclude=.gitignore --exclude=.gitattributes --exclude=tests --exclude=.github \
+	-cf - . | tar -xf - -C "$STAGE/darja-rihla-shield"
 
 rm -f "$OUT/darja-rihla-shield-$VERSION.zip"
 ( cd "$STAGE" && zip -qr -X "$OUT/darja-rihla-shield-$VERSION.zip" darja-rihla-shield )

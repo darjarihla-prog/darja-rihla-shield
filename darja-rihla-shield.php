@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Darja Rihla Shield
  * Plugin URI:        https://github.com/darjarihla-prog/darja-rihla-shield
- * Description:       Defensive security modules for WordPress: hide user names, optional login limiting, security headers, admin hardening and bot defense for Fluent Forms and WPForms (honeypot, minimum fill time, token, domain blocklist, decoys and a 30-day log).
- * Version:           2.0.1
+ * Description:       Defensive security modules for WordPress: hide user names, optional login limiting, security headers, admin hardening and bot defense for Fluent Forms and WPForms (honeypot, minimum fill time, token, domain blocklist, decoys and a log with configurable retention).
+ * Version:           2.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Darja Rihla
@@ -32,16 +32,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DARJA_RIHLA_SHIELD_VERSION', '2.0.1' );
+define( 'DARJA_RIHLA_SHIELD_VERSION', '2.1.0' );
 define( 'DARJA_RIHLA_SHIELD_FILE', __FILE__ );
 define( 'DARJA_RIHLA_SHIELD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DARJA_RIHLA_SHIELD_URL', plugin_dir_url( __FILE__ ) );
 
 $darja_rihla_shield_includes = array(
 	'includes/class-ip.php',
+	'includes/class-events.php',
 	'includes/class-logger.php',
 	'includes/class-settings.php',
 	'includes/class-registry.php',
+	'includes/class-rest-guard.php',
 	'includes/class-admin.php',
 	'includes/class-plugin.php',
 );

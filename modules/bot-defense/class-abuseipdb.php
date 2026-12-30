@@ -182,9 +182,27 @@ class Darja_Rihla_Shield_AbuseIPDB {
 	}
 
 	/**
+	 * Whether the key is managed through wp-config.php.
+	 *
+	 * @return bool
+	 */
+	public static function constant_defined() {
+		return defined( 'DARJA_RIHLA_SHIELD_ABUSEIPDB_KEY' );
+	}
+
+	/**
+	 * Resolves the API key. The wp-config.php constant wins over wp_options.
+	 * The secret value is never written to HTML.
+	 *
 	 * @return string
 	 */
-	private static function api_key() {
+	public static function api_key() {
+		if ( self::constant_defined() ) {
+			$key = constant( 'DARJA_RIHLA_SHIELD_ABUSEIPDB_KEY' );
+
+			return is_string( $key ) ? trim( $key ) : '';
+		}
+
 		if ( ! class_exists( 'Darja_Rihla_Shield_Module_Bot_Defense' ) ) {
 			return '';
 		}
@@ -200,6 +218,10 @@ class Darja_Rihla_Shield_AbuseIPDB {
 	 */
 	private static function usable_ip( $ip ) {
 		if ( ! is_string( $ip ) || '' === $ip ) {
+			return false;
+		}
+
+		if ( class_exists( 'Darja_Rihla_Shield_IP' ) && Darja_Rihla_Shield_IP::is_masked( $ip ) && class_exists( 'Darja_Rihla_Shield_Logger' ) && Darja_Rihla_Shield_Logger::mask_ips_enabled() ) {
 			return false;
 		}
 

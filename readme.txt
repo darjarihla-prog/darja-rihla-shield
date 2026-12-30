@@ -4,7 +4,7 @@ Tags: security, spam, honeypot, user enumeration, fluent forms
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,9 +16,9 @@ Darja Rihla Shield bundles a few focused, defensive modules behind one settings 
 
 * **Hide user names:** 401 on the REST users endpoint for logged-out visitors, `?author=` and author archives redirect to the home page, user sitemaps and oEmbed author data removed.
 * **Login protection:** limits failed logins per IP, generic error messages, lockouts always expire. Starts off when another security plugin with login limiting is active (Solid / iThemes / Kadence Security, Wordfence, Limit Login Attempts Reloaded, AIOS, Loginizer, Shield Security, Defender).
-* **Security headers:** nosniff, SAMEORIGIN, a strict referrer policy and a minimal Permissions-Policy. Optional HSTS. No CSP.
+* **Security headers:** nosniff, SAMEORIGIN, a strict referrer policy and a minimal Permissions-Policy. Optional HSTS. Optional CSP Report-Only helper. Read-only Apache `.htaccess` snippet.
 * **Harden admin:** no file editor, WordPress version hidden on core assets, XML-RPC disabled.
-* **Bot defense:** honeypot, signed timing token, minimum fill time, `.top` link rule and a disposable email domain list for Fluent Forms and WPForms; decoy user names, a fake login path and a hidden link with a random path; enumeration logging; optional temporary IP blocking on strong signals; a log that is purged after 30 days; optional AbuseIPDB reporting.
+* **Bot defense:** honeypot, signed timing token, minimum fill time, `.top` link rule and a disposable email domain list for Fluent Forms and WPForms; decoy user names, a fake login path and a hidden link with a random path; enumeration logging; optional temporary IP blocking on strong signals; a log that is purged after 7, 14 or 30 days; optional AbuseIPDB reporting.
 
 The plugin is defensive only. It observes, rejects and temporarily blocks requests to your own site and never contacts or attacks anyone else. AbuseIPDB is optional and off by default.
 
@@ -26,7 +26,7 @@ Fully translated into Dutch (nl_NL).
 
 = Privacy =
 
-The log stores IP address, time, event type, path, user agent and a short detail (such as a matched domain). Form contents are not stored. Entries are deleted after 30 days. No data is sent anywhere unless you enable AbuseIPDB. Mention this processing in your privacy policy.
+The log stores IP address, time, event type, path, user agent and a short detail (such as a matched domain). Form contents are not stored. Entries are deleted after 7, 14 or 30 days (default 30). Optional IP masking is available. No data is sent anywhere unless you enable AbuseIPDB. Mention this processing in your privacy policy.
 
 = Limitations =
 
@@ -65,10 +65,16 @@ Privately, through GitHub private vulnerability reporting on the project reposit
 
 == Changelog ==
 
+= 2.1.0 =
+* Security-by-design and suite updates: `.htaccess` header snippet, AbuseIPDB key constant, optional REST index restriction, CSP Report-Only helper, configurable log retention, optional IP masking, suite event hook, shared menu with Watch, Health and Status card, tests and CI. See CHANGELOG.md.
+
 = 2.0.1 =
 * First public release. Includes fixes for Fluent Forms 6 validation, case-insensitive REST users blocking and login lockout order. See CHANGELOG.md for details.
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+Adds optional privacy, REST and header helpers. Existing defaults stay the same: REST restriction, IP masking and CSP Report-Only remain off.
 
 = 2.0.1 =
 First public release.

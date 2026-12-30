@@ -1,6 +1,6 @@
 <?php
 /**
- * Removes the settings, log table, cron job and transients of Darja Rihla Shield
+ * Removes the settings (including privacy, REST and header options), log table, cron job and transients of Darja Rihla Shield
  * when the plugin is deleted from the Plugins screen. Deactivating alone keeps
  * the settings and the log.
  *

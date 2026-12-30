@@ -1,6 +1,6 @@
 <?php
 /**
- * Bot defense log, purged automatically after 30 days.
+ * Bot defense log, purged automatically after the configured retention period.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -122,6 +122,11 @@ class Darja_Rihla_Shield_Logger {
 			$ip = Darja_Rihla_Shield_IP::get();
 		}
 
+		$live_ip = $ip;
+		if ( self::mask_ips_enabled() && class_exists( 'Darja_Rihla_Shield_IP' ) ) {
+			$ip = Darja_Rihla_Shield_IP::mask( $ip );
+		}
+
 		if ( '' === $path ) {
 			$path = self::current_path();
 		}
@@ -147,6 +152,15 @@ class Darja_Rihla_Shield_Logger {
 
 		if ( ! $ok ) {
 			return 0;
+		}
+
+		if ( class_exists( 'Darja_Rihla_Shield_Events' ) ) {
+			Darja_Rihla_Shield_Events::emit(
+				$type,
+				$live_ip,
+				substr( sanitize_text_field( $path ), 0, 255 ),
+				sanitize_textarea_field( (string) $detail )
+			);
 		}
 
 		return (int) $wpdb->insert_id;
@@ -241,7 +255,7 @@ class Darja_Rihla_Shield_Logger {
 		}
 
 		$table  = self::table_name();
-		$days   = self::RETENTION;
+		$days   = self::retention_days();
 		$cutoff = gmdate( 'Y-m-d H:i:s', current_time( 'timestamp' ) - ( $days * DAY_IN_SECONDS ) );
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE created_at < %s", $cutoff ) );
@@ -318,6 +332,7 @@ class Darja_Rihla_Shield_Logger {
 			'trap_link'        => __( 'Decoy: hidden link', 'darja-rihla-shield' ),
 			'enumeration'      => __( 'Enumeration', 'darja-rihla-shield' ),
 			'ip_block'         => __( 'IP block set', 'darja-rihla-shield' ),
+			'login_lockout'    => __( 'Login lockout', 'darja-rihla-shield' ),
 			'abuseipdb_score'  => __( 'AbuseIPDB: high score', 'darja-rihla-shield' ),
 			'abuseipdb_report' => __( 'AbuseIPDB: reported', 'darja-rihla-shield' ),
 		);
@@ -328,5 +343,41 @@ class Darja_Rihla_Shield_Logger {
 		}
 
 		return $type;
+	}
+
+	/**
+	 * Retention in days: 7, 14 or 30. Default 30.
+	 *
+	 * @return int
+	 */
+	public static function retention_days() {
+		$days = self::RETENTION;
+		if ( class_exists( 'Darja_Rihla_Shield_Settings' ) && function_exists( 'get_option' ) ) {
+			$saved  = get_option( Darja_Rihla_Shield_Settings::OPTION, array() );
+			$merged = Darja_Rihla_Shield_Settings::merge_defaults( is_array( $saved ) ? $saved : array() );
+			if ( isset( $merged['privacy']['retention_days'] ) ) {
+				$days = (int) $merged['privacy']['retention_days'];
+			}
+		}
+
+		if ( ! in_array( $days, array( 7, 14, 30 ), true ) ) {
+			return self::RETENTION;
+		}
+
+		return $days;
+	}
+
+	/**
+	 * @return bool
+	 */
+	public static function mask_ips_enabled() {
+		if ( ! class_exists( 'Darja_Rihla_Shield_Settings' ) || ! function_exists( 'get_option' ) ) {
+			return false;
+		}
+
+		$saved  = get_option( Darja_Rihla_Shield_Settings::OPTION, array() );
+		$merged = Darja_Rihla_Shield_Settings::merge_defaults( is_array( $saved ) ? $saved : array() );
+
+		return ! empty( $merged['privacy']['mask_ips'] );
 	}
 }

@@ -65,6 +65,37 @@
 	padding: 20px 24px 16px;
 }
 
+.darja-rihla-admin .darja-rihla-section {
+	margin: 24px 0 12px;
+	padding: 0;
+	color: var(--dr-ink);
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 22px;
+	font-weight: 400;
+}
+
+.darja-rihla-admin .darja-rihla-health-list {
+	margin: 12px 0 0;
+	padding: 0 0 0 18px;
+	color: var(--dr-muted);
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.darja-rihla-admin .darja-rihla-advanced {
+	margin: 8px 0 0;
+	padding: 10px 12px;
+	border: 1px solid rgba(20, 34, 46, 0.10);
+	border-radius: 10px;
+	background: #f7f9fb;
+}
+
+.darja-rihla-admin .darja-rihla-advanced summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: var(--dr-ink);
+}
+
 .darja-rihla-admin .darja-rihla-status h2,
 .darja-rihla-admin .darja-rihla-card h2 {
 	margin: 0 0 8px;
@@ -356,6 +387,7 @@
 	grid-template-columns: minmax(140px, 220px) minmax(180px, 1fr);
 }
 
+.darja-rihla-admin select,
 .darja-rihla-admin textarea,
 .darja-rihla-admin .darja-rihla-field-row input[type="text"] {
 	width: 100%;
@@ -368,6 +400,7 @@
 	font-size: 13px;
 }
 
+.darja-rihla-admin select:focus,
 .darja-rihla-admin textarea:focus,
 .darja-rihla-admin .darja-rihla-field-row input[type="text"]:focus {
 	border-color: var(--dr-gold-deep);
@@ -424,6 +457,8 @@
 	margin-top: 20px;
 }
 
+#adminmenu .toplevel_page_darja-rihla-security.current .wp-menu-image img,
+#adminmenu .toplevel_page_darja-rihla-security .wp-menu-image img,
 #adminmenu .toplevel_page_darja-rihla-shield.current .wp-menu-image img,
 #adminmenu .toplevel_page_darja-rihla-shield .wp-menu-image img {
 	padding-top: 6px;
