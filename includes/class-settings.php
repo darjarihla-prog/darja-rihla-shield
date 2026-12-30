@@ -32,9 +32,19 @@ class Darja_Rihla_Shield_Settings {
 				'lockout_minutes' => 30,
 			),
 			'security_headers' => array(
-				'hsts' => 0,
+				'hsts'            => 0,
+				'csp_report_only' => 0,
+				'csp_presets'     => array(),
 			),
 			'bot_defense'      => self::bot_defense_defaults(),
+			'privacy'          => array(
+				'retention_days' => 30,
+				'mask_ips'       => 0,
+			),
+			'rest'             => array(
+				'restrict_index'     => 0,
+				'allowed_namespaces' => implode( "\n", class_exists( 'Darja_Rihla_Shield_Rest_Guard' ) ? Darja_Rihla_Shield_Rest_Guard::default_namespaces() : array( 'oembed/1.0', 'wc', 'wc/store', 'fluentform', 'complianz' ) ),
+			),
 		);
 	}
 
@@ -108,7 +118,7 @@ class Darja_Rihla_Shield_Settings {
 			}
 		}
 
-		foreach ( array( 'login_lockout', 'security_headers', 'bot_defense' ) as $group ) {
+		foreach ( array( 'login_lockout', 'security_headers', 'bot_defense', 'privacy', 'rest' ) as $group ) {
 			if ( ! isset( $saved[ $group ] ) || ! is_array( $saved[ $group ] ) ) {
 				$saved[ $group ] = $defaults[ $group ];
 				continue;
@@ -118,6 +128,17 @@ class Darja_Rihla_Shield_Settings {
 					$saved[ $group ][ $key ] = $value;
 				}
 			}
+		}
+
+		if ( isset( $saved['security_headers']['csp_presets'] ) && ! is_array( $saved['security_headers']['csp_presets'] ) ) {
+			$saved['security_headers']['csp_presets'] = array();
+		}
+
+		$retention = isset( $saved['privacy']['retention_days'] ) ? (int) $saved['privacy']['retention_days'] : 30;
+		if ( ! in_array( $retention, array( 7, 14, 30 ), true ) ) {
+			$saved['privacy']['retention_days'] = 30;
+		} else {
+			$saved['privacy']['retention_days'] = $retention;
 		}
 
 		return $saved;
@@ -252,6 +273,16 @@ class Darja_Rihla_Shield_Settings {
 			$bot_in = $input['bot_defense'];
 		}
 
+		$privacy_in = array();
+		if ( isset( $input['privacy'] ) && is_array( $input['privacy'] ) ) {
+			$privacy_in = $input['privacy'];
+		}
+
+		$rest_in = array();
+		if ( isset( $input['rest'] ) && is_array( $input['rest'] ) ) {
+			$rest_in = $input['rest'];
+		}
+
 		$existing = $this->get();
 		$existing_bot = isset( $existing['bot_defense'] ) && is_array( $existing['bot_defense'] ) ? $existing['bot_defense'] : self::bot_defense_defaults();
 
@@ -259,8 +290,23 @@ class Darja_Rihla_Shield_Settings {
 
 		$key = $this->sanitize_api_key( isset( $bot_in['abuseipdb_key'] ) ? $bot_in['abuseipdb_key'] : '', $existing_bot );
 
-		if ( ! empty( $bot_in['abuseipdb_clear_key'] ) ) {
+		if ( ! empty( $bot_in['abuseipdb_clear_key'] ) && ! self::abuseipdb_constant_defined() ) {
 			$key = '';
+		}
+
+		if ( self::abuseipdb_constant_defined() ) {
+			$key = isset( $existing_bot['abuseipdb_key'] ) && is_string( $existing_bot['abuseipdb_key'] ) ? $existing_bot['abuseipdb_key'] : '';
+		}
+
+		$retention = isset( $privacy_in['retention_days'] ) ? (int) $privacy_in['retention_days'] : 30;
+		if ( ! in_array( $retention, array( 7, 14, 30 ), true ) ) {
+			$retention = 30;
+		}
+
+		$namespaces = '';
+		if ( class_exists( 'Darja_Rihla_Shield_Rest_Guard' ) ) {
+			$parsed = Darja_Rihla_Shield_Rest_Guard::parse_namespaces( isset( $rest_in['allowed_namespaces'] ) ? $rest_in['allowed_namespaces'] : '' );
+			$namespaces = implode( "\n", $parsed ? $parsed : Darja_Rihla_Shield_Rest_Guard::default_namespaces() );
 		}
 
 		return array(
@@ -271,7 +317,17 @@ class Darja_Rihla_Shield_Settings {
 				'lockout_minutes' => $this->clamp_int( isset( $login_in['lockout_minutes'] ) ? $login_in['lockout_minutes'] : 30, 1, 10080, 30 ),
 			),
 			'security_headers' => array(
-				'hsts' => empty( $headers_in['hsts'] ) ? 0 : 1,
+				'hsts'            => empty( $headers_in['hsts'] ) ? 0 : 1,
+				'csp_report_only' => empty( $headers_in['csp_report_only'] ) ? 0 : 1,
+				'csp_presets'     => $this->sanitize_csp_presets( isset( $headers_in['csp_presets'] ) ? $headers_in['csp_presets'] : array() ),
+			),
+			'privacy'          => array(
+				'retention_days' => $retention,
+				'mask_ips'       => empty( $privacy_in['mask_ips'] ) ? 0 : 1,
+			),
+			'rest'             => array(
+				'restrict_index'     => empty( $rest_in['restrict_index'] ) ? 0 : 1,
+				'allowed_namespaces' => $namespaces,
 			),
 			'bot_defense'      => array(
 				'form_spam'             => empty( $bot_in['form_spam'] ) ? 0 : 1,
@@ -301,7 +357,7 @@ class Darja_Rihla_Shield_Settings {
 		$ids = array_keys( self::defaults()['modules'] );
 
 		if ( class_exists( 'Darja_Rihla_Shield_Plugin' ) ) {
-			$plugin = Darja_Rihla_Shield_Plugin::instance();
+			$plugin = Darja_Rihla_Shield_Plugin::current();
 			if ( $plugin && $plugin->registry() ) {
 				$ids = array_unique( array_merge( $ids, $plugin->registry()->ids() ) );
 			}
@@ -455,6 +511,38 @@ class Darja_Rihla_Shield_Settings {
 		}
 
 		return implode( "\n", $clean );
+	}
+
+	/**
+	 * Whether the AbuseIPDB key is supplied from wp-config.php.
+	 *
+	 * @return bool
+	 */
+	public static function abuseipdb_constant_defined() {
+		return defined( 'DARJA_RIHLA_SHIELD_ABUSEIPDB_KEY' );
+	}
+
+	/**
+	 * Allowed CSP preset keys.
+	 *
+	 * @param mixed $value
+	 * @return string[]
+	 */
+	private function sanitize_csp_presets( $value ) {
+		$allowed = array( 'google_fonts', 'stripe', 'paypal', 'analytics' );
+		$clean   = array();
+		if ( ! is_array( $value ) ) {
+			return $clean;
+		}
+
+		foreach ( $value as $item ) {
+			$item = sanitize_key( (string) $item );
+			if ( in_array( $item, $allowed, true ) ) {
+				$clean[] = $item;
+			}
+		}
+
+		return array_values( array_unique( $clean ) );
 	}
 
 	/**

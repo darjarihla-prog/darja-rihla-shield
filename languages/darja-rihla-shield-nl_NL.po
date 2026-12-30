@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Darja Rihla Shield 2.0.1\n"
+"Project-Id-Version: Darja Rihla Shield 2.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/darjarihla-prog/darja-rihla-shield/issues\n"
 "POT-Creation-Date: 2026-11-25T17:32:38+00:00\n"
 "PO-Revision-Date: 2026-11-25 18:30+0100\n"
@@ -27,8 +27,8 @@ msgstr "https://github.com/darjarihla-prog/darja-rihla-shield"
 
 #. Description of the plugin
 #: darja-rihla-shield.php
-msgid "Defensive security modules for WordPress: hide user names, optional login limiting, security headers, admin hardening and bot defense for Fluent Forms and WPForms (honeypot, minimum fill time, token, domain blocklist, decoys and a 30-day log)."
-msgstr "Defensieve beveiligingsmodules voor WordPress: gebruikersnamen verbergen, optionele inlogbeperking, beveiligingsheaders, verharding van het beheer en bot-verdediging voor Fluent Forms en WPForms (honeypot, minimale invultijd, token, domeinblokkadelijst, lokvogels en een logboek van 30 dagen)."
+msgid "Defensive security modules for WordPress: hide user names, optional login limiting, security headers, admin hardening and bot defense for Fluent Forms and WPForms (honeypot, minimum fill time, token, domain blocklist, decoys and a log with configurable retention)."
+msgstr "Defensieve beveiligingsmodules voor WordPress: gebruikersnamen verbergen, optionele inlogbeperking, beveiligingsheaders, verharding van het beheer en bot-verdediging voor Fluent Forms en WPForms (honeypot, minimale invultijd, token, domeinblokkadelijst, lokvogels en een logboek met instelbare bewaartermijn)."
 
 #. Author of the plugin
 #: darja-rihla-shield.php
@@ -597,3 +597,162 @@ msgstr "HSTS aanzetten (alleen HTTPS)"
 #: modules/security-headers/class-module.php:84
 msgid "HSTS tells browsers to use HTTPS only. Turn it on only when the whole site is reliably available over HTTPS. Enabling it by mistake can lock visitors out for a while, which is why it is off by default. There is deliberately no CSP, because a strict CSP easily breaks ad, consent and analytics scripts."
 msgstr "HSTS laat de browser alleen nog HTTPS gebruiken. Zet dit alleen aan als de hele site betrouwbaar via HTTPS bereikbaar is. Verkeerd aanzetten kan bezoekers tijdelijk buitensluiten. Daarom staat HSTS standaard uit. Er is bewust geen CSP, omdat een strikte CSP snel advertentie-, cookie- en analysescripts breekt."
+
+msgid "Login lockout"
+msgstr "Inlogblokkade"
+
+msgid "Darja Rihla Security"
+msgstr "Darja Rihla Security"
+
+msgid "Shield"
+msgstr "Shield"
+
+msgid "Shield log"
+msgstr "Shield-logboek"
+
+msgid "Basic"
+msgstr "Basis"
+
+msgid "Advanced"
+msgstr "Geavanceerd"
+
+msgid "No AbuseIPDB key"
+msgstr "Geen AbuseIPDB-sleutel"
+
+msgid "AbuseIPDB key from wp-config.php"
+msgstr "AbuseIPDB-sleutel uit wp-config.php"
+
+msgid "AbuseIPDB key stored in settings"
+msgstr "AbuseIPDB-sleutel opgeslagen in de instellingen"
+
+msgid "%1$d of %2$d modules on"
+msgstr "%1$d van %2$d modules aan"
+
+msgid "Log retention: %d days"
+msgstr "Bewaartermijn logboek: %d dagen"
+
+msgid "IP masking on"
+msgstr "IP-maskering aan"
+
+msgid "IP masking off"
+msgstr "IP-maskering uit"
+
+msgid "REST index restriction on"
+msgstr "Beperking van de REST-index aan"
+
+msgid "REST index restriction off"
+msgstr "Beperking van de REST-index uit"
+
+msgid "Security headers: PHP delivery; add .htaccess rules for static caches"
+msgstr "Beveiligingsheaders: via PHP; voeg .htaccess-regels toe voor statische caches"
+
+msgid "Login overlap: %s"
+msgstr "Overlap bij inloggen: %s"
+
+msgid "Proxy headers present: REMOTE_ADDR may be the proxy"
+msgstr "Proxyheaders aanwezig: REMOTE_ADDR kan de proxy zijn"
+
+msgid "Health and Status"
+msgstr "Gezondheid & Status"
+
+msgid "Privacy and GDPR"
+msgstr "Privacy en AVG"
+
+msgid "Choose how long the log is kept and whether stored IP addresses are masked. Masking replaces the last IPv4 octet with 0 and keeps the IPv6 /64 prefix."
+msgstr "Kies hoe lang het logboek bewaard blijft en of opgeslagen IP-adressen worden gemaskeerd. Maskering vervangt het laatste IPv4-octet door 0 en houdt het IPv6-/64-voorvoegsel."
+
+msgid "Log retention"
+msgstr "Bewaartermijn logboek"
+
+msgid "%d days"
+msgstr "%d dagen"
+
+msgid "Mask IP addresses in the log"
+msgstr "IP-adressen in het logboek maskeren"
+
+msgid "Blocking and login limits still use the full address from REMOTE_ADDR. Masking applies to stored log rows. Manual AbuseIPDB reports from the log are unavailable while masking is on."
+msgstr "Blokkades en inloglimieten gebruiken nog steeds het volledige adres uit REMOTE_ADDR. Maskering geldt voor opgeslagen logregels. Handmatig melden bij AbuseIPDB vanuit het logboek is niet beschikbaar zolang maskering aan staat."
+
+msgid "REST API"
+msgstr "REST-API"
+
+msgid "Optional. Off by default so existing sites keep working. When on, unauthenticated visitors only see allowlisted namespaces on /wp-json/. WooCommerce, Fluent Forms and Complianz stay on the default list."
+msgstr "Optioneel. Standaard uit, zodat bestaande sites blijven werken. Als dit aan staat, zien niet-ingelogde bezoekers op /wp-json/ alleen toegestane namespaces. WooCommerce, Fluent Forms en Complianz staan op de standaardlijst."
+
+msgid "Restrict the public REST index for visitors who are not logged in"
+msgstr "De openbare REST-index beperken voor bezoekers die niet zijn ingelogd"
+
+msgid "Allowed namespaces (one per line)"
+msgstr "Toegestane namespaces (een per regel)"
+
+msgid "A prefix such as wc also allows wc/v3 and wc/store. Logged-in users keep full REST access."
+msgstr "Een voorvoegsel zoals wc laat ook wc/v3 en wc/store toe. Ingelogde gebruikers houden volledige REST-toegang."
+
+msgid "Overview of intercepted attempts. IP addresses are personal data. This log is purged automatically after %d days. Mention this processing in your privacy policy."
+msgstr "Overzicht van onderschepte pogingen. IP-adressen zijn persoonsgegevens. Dit logboek wordt na %d dagen automatisch gewist. Vermeld deze verwerking in je privacyverklaring."
+
+msgid "GDPR: do not keep these logs longer than needed. The automatic retention period is %d days. Include this processing in the privacy policy of the site."
+msgstr "AVG: bewaar deze logboeken niet langer dan nodig. De automatische bewaartermijn is %d dagen. Neem deze verwerking op in de privacyverklaring van de site."
+
+msgid "Logged IP addresses are masked."
+msgstr "Gelogde IP-adressen zijn gemaskeerd."
+
+msgid "IP addresses in the log are personal data. Entries are deleted automatically after %d days. Mention this processing in your privacy policy."
+msgstr "IP-adressen in het logboek zijn persoonsgegevens. Regels worden na %d dagen automatisch gewist. Vermeld deze verwerking in je privacyverklaring."
+
+msgid "The API key is managed safely via wp-config.php (DARJA_RIHLA_SHIELD_ABUSEIPDB_KEY). The value is never shown here."
+msgstr "De API-sleutel wordt veilig beheerd via wp-config.php (DARJA_RIHLA_SHIELD_ABUSEIPDB_KEY). De waarde wordt hier nooit getoond."
+
+msgid "Managed in wp-config.php"
+msgstr "Beheerd in wp-config.php"
+
+msgid "Sends X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy (camera, microphone and geolocation off). An optional Content-Security-Policy-Report-Only helper can list Google Fonts, Stripe, PayPal or analytics. Existing headers are not duplicated."
+msgstr "Stuurt X-Content-Type-Options, X-Frame-Options, Referrer-Policy en Permissions-Policy (camera, microfoon en geolocatie uit). Een optionele Content-Security-Policy-Report-Only-hulp kan Google Fonts, Stripe, PayPal of analytics opnemen. Bestaande headers worden niet dubbel gezet."
+
+msgid "Standard headers plus HSTS on HTTPS. PHP delivery only, unless you also add the .htaccess rules."
+msgstr "Standaardheaders plus HSTS voor HTTPS. Alleen via PHP, tenzij je ook de .htaccess-regels toevoegt."
+
+msgid "Standard headers on, HSTS off. PHP delivery only, unless you also add the .htaccess rules."
+msgstr "Standaardheaders aan, HSTS uit. Alleen via PHP, tenzij je ook de .htaccess-regels toevoegt."
+
+msgid "PHP can only add headers to responses that WordPress generates. Page caches that serve HTML straight from disk, such as WP Fastest Cache, skip PHP, so those files never receive the headers. Copy the Apache snippet below into .htaccess if you use such a cache."
+msgstr "PHP kan alleen headers zetten op antwoorden die WordPress maakt. Cacheplugins die HTML rechtstreeks van schijf serveren, zoals WP Fastest Cache, slaan PHP over, dus die bestanden krijgen de headers niet. Kopieer het Apache-fragment hieronder naar .htaccess als je zo'n cache gebruikt."
+
+msgid "HSTS tells browsers to use HTTPS only. Turn it on only when the whole site is reliably available over HTTPS. Enabling it by mistake can lock visitors out for a while, which is why it is off by default."
+msgstr "HSTS laat de browser alleen nog HTTPS gebruiken. Zet dit alleen aan als de hele site betrouwbaar via HTTPS bereikbaar is. Verkeerd aanzetten kan bezoekers tijdelijk buitensluiten. Daarom staat HSTS standaard uit."
+
+msgid "PHP headers and webserver headers"
+msgstr "PHP-headers en webserverheaders"
+
+msgid "This module sends headers from PHP. That covers normal WordPress pages, the dashboard and the login screen. Static cache files never run PHP, so they need the same headers at webserver level. The snippet is read-only: copy it yourself. Each header is unset first, then set, so duplicates do not pile up."
+msgstr "Deze module stuurt headers vanuit PHP. Dat dekt gewone WordPress-pagina's, het dashboard en het inlogscherm. Statische cachebestanden voeren nooit PHP uit, dus die hebben dezelfde headers op webserverniveau nodig. Het fragment is alleen-lezen: kopieer het zelf. Elke header wordt eerst verwijderd en daarna gezet, zodat duplicaten zich niet opstapelen."
+
+msgid "Apache .htaccess snippet (mod_headers)"
+msgstr "Apache .htaccess-fragment (mod_headers)"
+
+msgid "CSP Report-Only helper"
+msgstr "CSP Report-Only-hulp"
+
+msgid "Report-Only does not block anything. Browsers only report violations. Use it to learn which sources a strict policy would need, then decide later whether a blocking CSP is safe for this site."
+msgstr "Report-Only blokkeert niets. Browsers melden alleen overtredingen. Gebruik dit om te zien welke bronnen een strikt beleid nodig zou hebben, en beslis later of een blokkerende CSP veilig is voor deze site."
+
+msgid "Send Content-Security-Policy-Report-Only"
+msgstr "Content-Security-Policy-Report-Only versturen"
+
+msgid "Generated Report-Only policy"
+msgstr "Gegenereerd Report-Only-beleid"
+
+msgid "Google Fonts"
+msgstr "Google Fonts"
+
+msgid "Stripe"
+msgstr "Stripe"
+
+msgid "PayPal"
+msgstr "PayPal"
+
+msgid "Analytics (Google Tag Manager and Analytics)"
+msgstr "Analytics (Google Tag Manager en Analytics)"
+
+msgid "Locked out for %d minutes."
+msgstr "%d minuten geblokkeerd."

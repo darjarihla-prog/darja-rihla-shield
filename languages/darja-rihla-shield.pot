@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Darja Rihla Shield 2.0.1\n"
+"Project-Id-Version: Darja Rihla Shield 2.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/darjarihla-prog/darja-rihla-shield/issues\n"
 "Last-Translator: Darja Rihla\n"
 "Language-Team: Darja Rihla\n"
@@ -29,7 +29,7 @@ msgstr ""
 
 #. Description of the plugin
 #: darja-rihla-shield.php
-msgid "Defensive security modules for WordPress: hide user names, optional login limiting, security headers, admin hardening and bot defense for Fluent Forms and WPForms (honeypot, minimum fill time, token, domain blocklist, decoys and a 30-day log)."
+msgid "Defensive security modules for WordPress: hide user names, optional login limiting, security headers, admin hardening and bot defense for Fluent Forms and WPForms (honeypot, minimum fill time, token, domain blocklist, decoys and a log with configurable retention)."
 msgstr ""
 
 #. Author of the plugin
@@ -612,4 +612,163 @@ msgstr ""
 
 #: modules/security-headers/class-module.php:84
 msgid "HSTS tells browsers to use HTTPS only. Turn it on only when the whole site is reliably available over HTTPS. Enabling it by mistake can lock visitors out for a while, which is why it is off by default. There is deliberately no CSP, because a strict CSP easily breaks ad, consent and analytics scripts."
+msgstr ""
+
+msgid "Login lockout"
+msgstr ""
+
+msgid "Darja Rihla Security"
+msgstr ""
+
+msgid "Shield"
+msgstr ""
+
+msgid "Shield log"
+msgstr ""
+
+msgid "Basic"
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "No AbuseIPDB key"
+msgstr ""
+
+msgid "AbuseIPDB key from wp-config.php"
+msgstr ""
+
+msgid "AbuseIPDB key stored in settings"
+msgstr ""
+
+msgid "%1$d of %2$d modules on"
+msgstr ""
+
+msgid "Log retention: %d days"
+msgstr ""
+
+msgid "IP masking on"
+msgstr ""
+
+msgid "IP masking off"
+msgstr ""
+
+msgid "REST index restriction on"
+msgstr ""
+
+msgid "REST index restriction off"
+msgstr ""
+
+msgid "Security headers: PHP delivery; add .htaccess rules for static caches"
+msgstr ""
+
+msgid "Login overlap: %s"
+msgstr ""
+
+msgid "Proxy headers present: REMOTE_ADDR may be the proxy"
+msgstr ""
+
+msgid "Health and Status"
+msgstr ""
+
+msgid "Privacy and GDPR"
+msgstr ""
+
+msgid "Choose how long the log is kept and whether stored IP addresses are masked. Masking replaces the last IPv4 octet with 0 and keeps the IPv6 /64 prefix."
+msgstr ""
+
+msgid "Log retention"
+msgstr ""
+
+msgid "%d days"
+msgstr ""
+
+msgid "Mask IP addresses in the log"
+msgstr ""
+
+msgid "Blocking and login limits still use the full address from REMOTE_ADDR. Masking applies to stored log rows. Manual AbuseIPDB reports from the log are unavailable while masking is on."
+msgstr ""
+
+msgid "REST API"
+msgstr ""
+
+msgid "Optional. Off by default so existing sites keep working. When on, unauthenticated visitors only see allowlisted namespaces on /wp-json/. WooCommerce, Fluent Forms and Complianz stay on the default list."
+msgstr ""
+
+msgid "Restrict the public REST index for visitors who are not logged in"
+msgstr ""
+
+msgid "Allowed namespaces (one per line)"
+msgstr ""
+
+msgid "A prefix such as wc also allows wc/v3 and wc/store. Logged-in users keep full REST access."
+msgstr ""
+
+msgid "Overview of intercepted attempts. IP addresses are personal data. This log is purged automatically after %d days. Mention this processing in your privacy policy."
+msgstr ""
+
+msgid "GDPR: do not keep these logs longer than needed. The automatic retention period is %d days. Include this processing in the privacy policy of the site."
+msgstr ""
+
+msgid "Logged IP addresses are masked."
+msgstr ""
+
+msgid "IP addresses in the log are personal data. Entries are deleted automatically after %d days. Mention this processing in your privacy policy."
+msgstr ""
+
+msgid "The API key is managed safely via wp-config.php (DARJA_RIHLA_SHIELD_ABUSEIPDB_KEY). The value is never shown here."
+msgstr ""
+
+msgid "Managed in wp-config.php"
+msgstr ""
+
+msgid "Sends X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy (camera, microphone and geolocation off). An optional Content-Security-Policy-Report-Only helper can list Google Fonts, Stripe, PayPal or analytics. Existing headers are not duplicated."
+msgstr ""
+
+msgid "Standard headers plus HSTS on HTTPS. PHP delivery only, unless you also add the .htaccess rules."
+msgstr ""
+
+msgid "Standard headers on, HSTS off. PHP delivery only, unless you also add the .htaccess rules."
+msgstr ""
+
+msgid "PHP can only add headers to responses that WordPress generates. Page caches that serve HTML straight from disk, such as WP Fastest Cache, skip PHP, so those files never receive the headers. Copy the Apache snippet below into .htaccess if you use such a cache."
+msgstr ""
+
+msgid "HSTS tells browsers to use HTTPS only. Turn it on only when the whole site is reliably available over HTTPS. Enabling it by mistake can lock visitors out for a while, which is why it is off by default."
+msgstr ""
+
+msgid "PHP headers and webserver headers"
+msgstr ""
+
+msgid "This module sends headers from PHP. That covers normal WordPress pages, the dashboard and the login screen. Static cache files never run PHP, so they need the same headers at webserver level. The snippet is read-only: copy it yourself. Each header is unset first, then set, so duplicates do not pile up."
+msgstr ""
+
+msgid "Apache .htaccess snippet (mod_headers)"
+msgstr ""
+
+msgid "CSP Report-Only helper"
+msgstr ""
+
+msgid "Report-Only does not block anything. Browsers only report violations. Use it to learn which sources a strict policy would need, then decide later whether a blocking CSP is safe for this site."
+msgstr ""
+
+msgid "Send Content-Security-Policy-Report-Only"
+msgstr ""
+
+msgid "Generated Report-Only policy"
+msgstr ""
+
+msgid "Google Fonts"
+msgstr ""
+
+msgid "Stripe"
+msgstr ""
+
+msgid "PayPal"
+msgstr ""
+
+msgid "Analytics (Google Tag Manager and Analytics)"
+msgstr ""
+
+msgid "Locked out for %d minutes."
 msgstr ""

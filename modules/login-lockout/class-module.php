@@ -322,6 +322,17 @@ class Darja_Rihla_Shield_Module_Login_Lockout {
 			set_transient( $this->lock_key( $ip ), time() + $lockout, $lockout );
 			// Start a new series after the lockout instead of locking out again right away.
 			delete_transient( $key );
+
+			if ( class_exists( 'Darja_Rihla_Shield_Logger' ) ) {
+				Darja_Rihla_Shield_Logger::add(
+					'login_lockout',
+					sprintf(
+						/* translators: %d: lockout duration in minutes */
+						__( 'Locked out for %d minutes.', 'darja-rihla-shield' ),
+						(int) $settings['lockout_minutes']
+					)
+				);
+			}
 		}
 	}
 

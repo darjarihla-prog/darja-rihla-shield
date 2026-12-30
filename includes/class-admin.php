@@ -32,7 +32,7 @@ class Darja_Rihla_Shield_Admin {
 	 * Registers admin hooks.
 	 */
 	public function hooks() {
-		add_action( 'admin_menu', array( $this, 'register_menu' ) );
+		add_action( 'admin_menu', array( $this, 'register_menu' ), 20 );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_init', array( $this, 'handle_log_actions' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
@@ -46,9 +46,28 @@ class Darja_Rihla_Shield_Admin {
 	}
 
 	/**
-	 * Own top-level menu in the dashboard.
+	 * Whether Watch or another suite plugin asked for the shared parent menu.
+	 *
+	 * @return bool
+	 */
+	public static function suite_active() {
+		$active = defined( 'DRW_VERSION' );
+		if ( function_exists( 'apply_filters' ) ) {
+			$active = (bool) apply_filters( 'darja_rihla_security_suite_active', $active );
+		}
+
+		return $active;
+	}
+
+	/**
+	 * Own top-level menu when standalone. Shared parent when the suite is active.
 	 */
 	public function register_menu() {
+		if ( self::suite_active() ) {
+			$this->register_suite_menu();
+			return;
+		}
+
 		add_menu_page(
 			__( 'Darja Rihla Shield', 'darja-rihla-shield' ),
 			__( 'Darja Rihla Shield', 'darja-rihla-shield' ),
@@ -79,12 +98,59 @@ class Darja_Rihla_Shield_Admin {
 	}
 
 	/**
+	 * Places Shield under "Darja Rihla Security" without requiring Watch.
+	 */
+	private function register_suite_menu() {
+		if ( ! $this->suite_parent_registered() ) {
+			add_menu_page(
+				__( 'Darja Rihla Security', 'darja-rihla-shield' ),
+				__( 'Darja Rihla Security', 'darja-rihla-shield' ),
+				'manage_options',
+				'darja-rihla-security',
+				array( $this, 'render' ),
+				$this->menu_icon(),
+				58
+			);
+		}
+
+		add_submenu_page(
+			'darja-rihla-security',
+			__( 'Darja Rihla Shield', 'darja-rihla-shield' ),
+			__( 'Shield', 'darja-rihla-shield' ),
+			'manage_options',
+			'darja-rihla-shield',
+			array( $this, 'render' )
+		);
+
+		add_submenu_page(
+			'darja-rihla-security',
+			__( 'Log', 'darja-rihla-shield' ),
+			__( 'Shield log', 'darja-rihla-shield' ),
+			'manage_options',
+			'darja-rihla-shield-log',
+			array( $this, 'render_log' )
+		);
+	}
+
+	/**
+	 * @return bool
+	 */
+	private function suite_parent_registered() {
+		global $admin_page_hooks;
+
+		return is_array( $admin_page_hooks ) && isset( $admin_page_hooks['darja-rihla-security'] );
+	}
+
+	/**
 	 * @param string $hook
 	 */
 	public function enqueue( $hook ) {
 		$allowed = array(
 			'toplevel_page_darja-rihla-shield',
 			'darja-rihla-shield_page_darja-rihla-shield-log',
+			'toplevel_page_darja-rihla-security',
+			'darja-rihla-security_page_darja-rihla-shield',
+			'darja-rihla-security_page_darja-rihla-shield-log',
 		);
 		if ( ! in_array( $hook, $allowed, true ) ) {
 			return;
@@ -117,6 +183,8 @@ class Darja_Rihla_Shield_Admin {
 				</p>
 			</div>
 
+			<?php $this->render_health_card( $modules ); ?>
+
 			<div class="darja-rihla-status">
 				<h2><?php echo esc_html__( 'Overview', 'darja-rihla-shield' ); ?></h2>
 				<?php
@@ -134,6 +202,7 @@ class Darja_Rihla_Shield_Admin {
 
 			<form action="options.php" method="post" class="darja-rihla-form">
 				<?php settings_fields( Darja_Rihla_Shield_Settings::GROUP ); ?>
+				<h2 class="darja-rihla-section"><?php echo esc_html__( 'Basic', 'darja-rihla-shield' ); ?></h2>
 				<div class="darja-rihla-modules">
 					<?php
 					if ( empty( $modules ) ) {
@@ -145,8 +214,155 @@ class Darja_Rihla_Shield_Admin {
 					}
 					?>
 				</div>
+				<h2 class="darja-rihla-section"><?php echo esc_html__( 'Advanced', 'darja-rihla-shield' ); ?></h2>
+				<div class="darja-rihla-modules">
+					<?php $this->render_privacy_card(); ?>
+					<?php $this->render_rest_card(); ?>
+				</div>
 				<?php submit_button( __( 'Save settings', 'darja-rihla-shield' ) ); ?>
 			</form>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Concise Health and Status summary.
+	 *
+	 * @param array $modules
+	 */
+	private function render_health_card( $modules ) {
+		$on    = 0;
+		$total = 0;
+		foreach ( (array) $modules as $id => $module ) {
+			unset( $module );
+			$total++;
+			if ( $this->settings->is_enabled( $id ) ) {
+				$on++;
+			}
+		}
+
+		$days    = class_exists( 'Darja_Rihla_Shield_Logger' ) ? Darja_Rihla_Shield_Logger::retention_days() : 30;
+		$mask    = class_exists( 'Darja_Rihla_Shield_Logger' ) && Darja_Rihla_Shield_Logger::mask_ips_enabled();
+		$rest    = ! empty( $this->settings->get_value( 'rest', 'restrict_index', 0 ) );
+		$key_src = __( 'No AbuseIPDB key', 'darja-rihla-shield' );
+		if ( class_exists( 'Darja_Rihla_Shield_AbuseIPDB' ) && Darja_Rihla_Shield_AbuseIPDB::constant_defined() ) {
+			$key_src = __( 'AbuseIPDB key from wp-config.php', 'darja-rihla-shield' );
+		} elseif ( '' !== (string) $this->settings->get_value( 'bot_defense', 'abuseipdb_key', '' ) ) {
+			$key_src = __( 'AbuseIPDB key stored in settings', 'darja-rihla-shield' );
+		}
+
+		$items = array(
+			sprintf(
+				/* translators: 1: enabled modules, 2: total modules */
+				__( '%1$d of %2$d modules on', 'darja-rihla-shield' ),
+				$on,
+				$total
+			),
+			sprintf(
+				/* translators: %d: retention period in days */
+				__( 'Log retention: %d days', 'darja-rihla-shield' ),
+				$days
+			),
+			$mask ? __( 'IP masking on', 'darja-rihla-shield' ) : __( 'IP masking off', 'darja-rihla-shield' ),
+			$rest ? __( 'REST index restriction on', 'darja-rihla-shield' ) : __( 'REST index restriction off', 'darja-rihla-shield' ),
+			$key_src,
+			__( 'Security headers: PHP delivery; add .htaccess rules for static caches', 'darja-rihla-shield' ),
+		);
+
+		if ( Darja_Rihla_Shield_Plugin::has_overlapping_login_security() ) {
+			$items[] = sprintf(
+				/* translators: %s: plugin names */
+				__( 'Login overlap: %s', 'darja-rihla-shield' ),
+				implode( ', ', Darja_Rihla_Shield_Plugin::overlapping_security_plugins() )
+			);
+		}
+
+		if ( class_exists( 'Darja_Rihla_Shield_IP' ) && Darja_Rihla_Shield_IP::proxy_headers_present() ) {
+			$items[] = __( 'Proxy headers present: REMOTE_ADDR may be the proxy', 'darja-rihla-shield' );
+		}
+		?>
+		<div class="darja-rihla-status darja-rihla-health">
+			<h2><?php echo esc_html__( 'Health and Status', 'darja-rihla-shield' ); ?></h2>
+			<ul class="darja-rihla-health-list">
+				<?php foreach ( $items as $item ) : ?>
+					<li><?php echo esc_html( $item ); ?></li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Privacy and GDPR controls.
+	 */
+	private function render_privacy_card() {
+		$days  = (int) $this->settings->get_value( 'privacy', 'retention_days', 30 );
+		$mask  = ! empty( $this->settings->get_value( 'privacy', 'mask_ips', 0 ) );
+		$base  = Darja_Rihla_Shield_Settings::OPTION . '[privacy]';
+		if ( ! in_array( $days, array( 7, 14, 30 ), true ) ) {
+			$days = 30;
+		}
+		?>
+		<div class="darja-rihla-card">
+			<div class="darja-rihla-card-text">
+				<h2><?php echo esc_html__( 'Privacy and GDPR', 'darja-rihla-shield' ); ?></h2>
+				<p><?php echo esc_html__( 'Choose how long the log is kept and whether stored IP addresses are masked. Masking replaces the last IPv4 octet with 0 and keeps the IPv6 /64 prefix.', 'darja-rihla-shield' ); ?></p>
+			</div>
+			<div class="darja-rihla-fields">
+				<div class="darja-rihla-field-row">
+					<label for="darja-rihla-retention"><?php echo esc_html__( 'Log retention', 'darja-rihla-shield' ); ?></label>
+					<select id="darja-rihla-retention" name="<?php echo esc_attr( $base . '[retention_days]' ); ?>">
+						<?php foreach ( array( 7, 14, 30 ) as $choice ) : ?>
+							<option value="<?php echo esc_attr( (string) $choice ); ?>" <?php selected( $days, $choice ); ?>>
+								<?php
+								echo esc_html(
+									sprintf(
+										/* translators: %d: number of days */
+										__( '%d days', 'darja-rihla-shield' ),
+										$choice
+									)
+								);
+								?>
+							</option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+				<label class="darja-rihla-check" for="darja-rihla-mask-ips">
+					<input type="hidden" name="<?php echo esc_attr( $base . '[mask_ips]' ); ?>" value="0" />
+					<input type="checkbox" id="darja-rihla-mask-ips" name="<?php echo esc_attr( $base . '[mask_ips]' ); ?>" value="1" <?php checked( $mask, true ); ?> />
+					<span><?php echo esc_html__( 'Mask IP addresses in the log', 'darja-rihla-shield' ); ?></span>
+				</label>
+				<p class="darja-rihla-help"><?php echo esc_html__( 'Blocking and login limits still use the full address from REMOTE_ADDR. Masking applies to stored log rows. Manual AbuseIPDB reports from the log are unavailable while masking is on.', 'darja-rihla-shield' ); ?></p>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Optional REST index restriction.
+	 */
+	private function render_rest_card() {
+		$on    = ! empty( $this->settings->get_value( 'rest', 'restrict_index', 0 ) );
+		$list  = (string) $this->settings->get_value( 'rest', 'allowed_namespaces', '' );
+		$base  = Darja_Rihla_Shield_Settings::OPTION . '[rest]';
+		?>
+		<div class="darja-rihla-card">
+			<div class="darja-rihla-card-text">
+				<h2><?php echo esc_html__( 'REST API', 'darja-rihla-shield' ); ?></h2>
+				<p><?php echo esc_html__( 'Optional. Off by default so existing sites keep working. When on, unauthenticated visitors only see allowlisted namespaces on /wp-json/. WooCommerce, Fluent Forms and Complianz stay on the default list.', 'darja-rihla-shield' ); ?></p>
+			</div>
+			<div class="darja-rihla-fields">
+				<label class="darja-rihla-check" for="darja-rihla-rest-restrict">
+					<input type="hidden" name="<?php echo esc_attr( $base . '[restrict_index]' ); ?>" value="0" />
+					<input type="checkbox" id="darja-rihla-rest-restrict" name="<?php echo esc_attr( $base . '[restrict_index]' ); ?>" value="1" <?php checked( $on, true ); ?> />
+					<span><?php echo esc_html__( 'Restrict the public REST index for visitors who are not logged in', 'darja-rihla-shield' ); ?></span>
+				</label>
+				<div class="darja-rihla-field-stack">
+					<label for="darja-rihla-rest-ns"><?php echo esc_html__( 'Allowed namespaces (one per line)', 'darja-rihla-shield' ); ?></label>
+					<textarea id="darja-rihla-rest-ns" name="<?php echo esc_attr( $base . '[allowed_namespaces]' ); ?>" rows="6" cols="40"><?php echo esc_textarea( $list ); ?></textarea>
+					<p class="darja-rihla-help"><?php echo esc_html__( 'A prefix such as wc also allows wc/v3 and wc/store. Logged-in users keep full REST access.', 'darja-rihla-shield' ); ?></p>
+				</div>
+			</div>
 		</div>
 		<?php
 	}
@@ -345,14 +561,24 @@ class Darja_Rihla_Shield_Admin {
 		$rows    = class_exists( 'Darja_Rihla_Shield_Logger' ) ? Darja_Rihla_Shield_Logger::query( array( 'page' => $page, 'per_page' => $per ) ) : array();
 		$pages   = max( 1, (int) ceil( $total / $per ) );
 		$blocks  = class_exists( 'Darja_Rihla_Shield_IP_Block' ) ? Darja_Rihla_Shield_IP_Block::active_blocks() : array();
-		$has_key = (string) $this->settings->get_value( 'bot_defense', 'abuseipdb_key', '' ) !== '';
+		$has_key = class_exists( 'Darja_Rihla_Shield_AbuseIPDB' ) && '' !== Darja_Rihla_Shield_AbuseIPDB::api_key();
+		$masked  = class_exists( 'Darja_Rihla_Shield_Logger' ) && Darja_Rihla_Shield_Logger::mask_ips_enabled();
+		$days    = class_exists( 'Darja_Rihla_Shield_Logger' ) ? Darja_Rihla_Shield_Logger::retention_days() : 30;
 		?>
 		<div class="wrap darja-rihla-admin">
 			<div class="darja-rihla-hero">
 				<p class="darja-rihla-eyebrow"><?php echo esc_html__( 'Bot defense', 'darja-rihla-shield' ); ?></p>
 				<h1><?php echo esc_html__( 'Log', 'darja-rihla-shield' ); ?></h1>
 				<p class="darja-rihla-lead">
-					<?php echo esc_html__( 'Overview of intercepted attempts. IP addresses are personal data. This log is purged automatically after 30 days. Mention this processing in your privacy policy.', 'darja-rihla-shield' ); ?>
+					<?php
+					echo esc_html(
+						sprintf(
+							/* translators: %d: retention period in days */
+							__( 'Overview of intercepted attempts. IP addresses are personal data. This log is purged automatically after %d days. Mention this processing in your privacy policy.', 'darja-rihla-shield' ),
+							$days
+						)
+					);
+					?>
 				</p>
 			</div>
 
@@ -461,7 +687,7 @@ class Darja_Rihla_Shield_Admin {
 									<td>
 										<?php if ( $reported ) : ?>
 											<span class="darja-rihla-pill is-on"><?php echo esc_html__( 'Reported', 'darja-rihla-shield' ); ?></span>
-										<?php elseif ( $has_key && $rid && $ip && '0.0.0.0' !== $ip ) : ?>
+										<?php elseif ( $has_key && ! $masked && $rid && $ip && '0.0.0.0' !== $ip ) : ?>
 											<?php
 											$url = wp_nonce_url(
 												add_query_arg(
@@ -509,7 +735,18 @@ class Darja_Rihla_Shield_Admin {
 				<?php endif; ?>
 
 				<p class="darja-rihla-help">
-					<?php echo esc_html__( 'GDPR: do not keep these logs longer than needed. The automatic retention period is 30 days. Include this processing in the privacy policy of the site.', 'darja-rihla-shield' ); ?>
+					<?php
+					echo esc_html(
+						sprintf(
+							/* translators: %d: retention period in days */
+							__( 'GDPR: do not keep these logs longer than needed. The automatic retention period is %d days. Include this processing in the privacy policy of the site.', 'darja-rihla-shield' ),
+							$days
+						)
+					);
+					if ( $masked ) {
+						echo ' ' . esc_html__( 'Logged IP addresses are masked.', 'darja-rihla-shield' );
+					}
+					?>
 				</p>
 			</div>
 		</div>

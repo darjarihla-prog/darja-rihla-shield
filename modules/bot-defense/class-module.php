@@ -112,9 +112,14 @@ class Darja_Rihla_Shield_Module_Bot_Defense {
 			);
 		}
 
+		$days      = class_exists( 'Darja_Rihla_Shield_Logger' ) ? Darja_Rihla_Shield_Logger::retention_days() : 30;
 		$notices[] = array(
 			'type' => 'info',
-			'text' => __( 'IP addresses in the log are personal data. Entries are deleted automatically after 30 days. Mention this processing in your privacy policy.', 'darja-rihla-shield' ),
+			'text' => sprintf(
+				/* translators: %d: retention period in days */
+				__( 'IP addresses in the log are personal data. Entries are deleted automatically after %d days. Mention this processing in your privacy policy.', 'darja-rihla-shield' ),
+				$days
+			),
 		);
 
 		return $notices;
@@ -143,7 +148,8 @@ class Darja_Rihla_Shield_Module_Bot_Defense {
 		$auto_rep   = ! empty( $settings->get_value( 'bot_defense', 'abuseipdb_auto_report', 0 ) );
 		$do_check   = ! empty( $settings->get_value( 'bot_defense', 'abuseipdb_check', 0 ) );
 		$threshold  = (int) $settings->get_value( 'bot_defense', 'abuseipdb_threshold', 75 );
-		$masked     = $this->mask_key( $key );
+		$from_const = class_exists( 'Darja_Rihla_Shield_AbuseIPDB' ) && Darja_Rihla_Shield_AbuseIPDB::constant_defined();
+		$masked     = $from_const ? '' : $this->mask_key( $key );
 		$log_url    = admin_url( 'admin.php?page=darja-rihla-shield-log' );
 		unset( $bot );
 		?>
@@ -170,15 +176,20 @@ class Darja_Rihla_Shield_Module_Bot_Defense {
 		<?php $this->render_toggle( $base, 'require_token', 'darja-rihla-bot-token', $req_token, __( 'Reject submissions without a valid form token', 'darja-rihla-shield' ) ); ?>
 		<p class="darja-rihla-help"><?php echo esc_html__( 'Bots that post straight to the form endpoint never load the form and have no token. Turn this off only if a form type (for example a conversational or multi-step form) does not print the hidden fields.', 'darja-rihla-shield' ); ?></p>
 		<?php $this->render_toggle( $base, 'block_top_links', 'darja-rihla-bot-top', $block_top, __( 'Reject links to .top domains', 'darja-rihla-shield' ) ); ?>
+		<details class="darja-rihla-advanced">
+			<summary><?php echo esc_html__( 'Advanced', 'darja-rihla-shield' ); ?></summary>
 		<div class="darja-rihla-field-stack">
 			<label for="darja-rihla-bot-domains"><?php echo esc_html__( 'Disposable email domains (one per line)', 'darja-rihla-shield' ); ?></label>
 			<textarea id="darja-rihla-bot-domains" name="<?php echo esc_attr( $base . '[disposable_domains]' ); ?>" rows="8" cols="40"><?php echo esc_textarea( $domains ); ?></textarea>
 			<p class="darja-rihla-help"><?php echo esc_html__( 'A name without a dot (such as pokamail) matches every TLD. A trailing asterisk (such as avtovoz-av*) is a prefix. You can extend or shorten this list yourself.', 'darja-rihla-shield' ); ?></p>
 		</div>
+		</details>
 
 		<h3 class="darja-rihla-subhead"><?php echo esc_html__( 'Decoys', 'darja-rihla-shield' ); ?></h3>
 		<?php $this->render_toggle( $base, 'decoys', 'darja-rihla-bot-decoys', $decoys, __( 'Enable decoys', 'darja-rihla-shield' ) ); ?>
 		<p class="darja-rihla-help"><?php echo esc_html__( 'A login attempt with a decoy user name, a visit to the fake login path or following the hidden link is logged. Enumeration through ?author= or /wp-json/wp/v2/users is logged too. Real accounts are never treated as decoys. Both paths are listed as Disallow in robots.txt. The hidden link path is generated randomly on activation.', 'darja-rihla-shield' ); ?></p>
+		<details class="darja-rihla-advanced">
+			<summary><?php echo esc_html__( 'Advanced', 'darja-rihla-shield' ); ?></summary>
 		<div class="darja-rihla-field-stack">
 			<label for="darja-rihla-bot-decoy-users"><?php echo esc_html__( 'Decoy user names (one per line)', 'darja-rihla-shield' ); ?></label>
 			<textarea id="darja-rihla-bot-decoy-users" name="<?php echo esc_attr( $base . '[decoy_usernames]' ); ?>" rows="3" cols="40"><?php echo esc_textarea( $decoy_users ); ?></textarea>
@@ -191,10 +202,13 @@ class Darja_Rihla_Shield_Module_Bot_Defense {
 			<label for="darja-rihla-bot-trap-path"><?php echo esc_html__( 'Hidden link path', 'darja-rihla-shield' ); ?></label>
 			<input type="text" id="darja-rihla-bot-trap-path" name="<?php echo esc_attr( $base . '[trap_path]' ); ?>" value="<?php echo esc_attr( $trap_path ); ?>" />
 		</div>
+		</details>
 
 		<h3 class="darja-rihla-subhead"><?php echo esc_html__( 'IP blocking', 'darja-rihla-shield' ); ?></h3>
 		<?php $this->render_toggle( $base, 'ip_block', 'darja-rihla-bot-ip-block', $ip_block, __( 'Block flagged IP addresses site-wide', 'darja-rihla-shield' ) ); ?>
 		<p class="darja-rihla-help"><?php echo esc_html__( 'Off by default. When on, a flagged IP gets a 403 on the whole site for 24 hours (adjustable). Only REMOTE_ADDR is used, not X-Forwarded-For. Logged-in administrators are never blocked. Only strong signals lead to a block: the honeypot, a decoy user name and the decoy paths. Leave this off when another security plugin already blocks, or when the site runs behind a proxy or CDN.', 'darja-rihla-shield' ); ?></p>
+		<details class="darja-rihla-advanced">
+			<summary><?php echo esc_html__( 'Advanced', 'darja-rihla-shield' ); ?></summary>
 		<div class="darja-rihla-field-row">
 			<label for="darja-rihla-bot-block-hours"><?php echo esc_html__( 'Block duration in hours', 'darja-rihla-shield' ); ?></label>
 			<input type="number" id="darja-rihla-bot-block-hours" name="<?php echo esc_attr( $base . '[block_hours]' ); ?>" value="<?php echo esc_attr( (string) $hours ); ?>" min="1" max="168" step="1" />
@@ -204,9 +218,19 @@ class Darja_Rihla_Shield_Module_Bot_Defense {
 			<textarea id="darja-rihla-bot-whitelist" name="<?php echo esc_attr( $base . '[whitelist_ips]' ); ?>" rows="3" cols="40" placeholder="192.0.2.10"><?php echo esc_textarea( $whitelist ); ?></textarea>
 			<p class="darja-rihla-help"><?php echo esc_html__( 'These addresses are never blocked. IPv4 CIDR such as 192.168.1.0/24 is allowed too.', 'darja-rihla-shield' ); ?></p>
 		</div>
+		</details>
 
+		<details class="darja-rihla-advanced">
+			<summary><?php echo esc_html__( 'Advanced', 'darja-rihla-shield' ); ?></summary>
 		<h3 class="darja-rihla-subhead"><?php echo esc_html__( 'AbuseIPDB', 'darja-rihla-shield' ); ?></h3>
 		<p class="darja-rihla-help"><?php echo esc_html__( 'Optional and off by default. With an API key you can report an IP from the log, or report clear decoy and spam hits automatically. An optional score lookup enriches the log. Failed requests are ignored silently.', 'darja-rihla-shield' ); ?></p>
+		<?php if ( $from_const ) : ?>
+			<p class="darja-rihla-help"><?php echo esc_html__( 'The API key is managed safely via wp-config.php (DARJA_RIHLA_SHIELD_ABUSEIPDB_KEY). The value is never shown here.', 'darja-rihla-shield' ); ?></p>
+			<div class="darja-rihla-field-row darja-rihla-field-row-wide">
+				<label for="darja-rihla-bot-abip-key"><?php echo esc_html__( 'API key', 'darja-rihla-shield' ); ?></label>
+				<input type="text" id="darja-rihla-bot-abip-key" value="" autocomplete="off" disabled="disabled" placeholder="<?php echo esc_attr__( 'Managed in wp-config.php', 'darja-rihla-shield' ); ?>" />
+			</div>
+		<?php else : ?>
 		<div class="darja-rihla-field-row darja-rihla-field-row-wide">
 			<label for="darja-rihla-bot-abip-key"><?php echo esc_html__( 'API key', 'darja-rihla-shield' ); ?></label>
 			<input type="text" id="darja-rihla-bot-abip-key" name="<?php echo esc_attr( $base . '[abuseipdb_key]' ); ?>" value="" autocomplete="off" placeholder="<?php echo esc_attr( $masked ? $masked : __( 'Paste a key here', 'darja-rihla-shield' ) ); ?>" />
@@ -218,12 +242,14 @@ class Darja_Rihla_Shield_Module_Bot_Defense {
 				<span><?php echo esc_html__( 'Delete stored key', 'darja-rihla-shield' ); ?></span>
 			</label>
 		<?php endif; ?>
+		<?php endif; ?>
 		<?php $this->render_toggle( $base, 'abuseipdb_auto_report', 'darja-rihla-bot-abip-auto', $auto_rep, __( 'Report clear hits automatically', 'darja-rihla-shield' ) ); ?>
 		<?php $this->render_toggle( $base, 'abuseipdb_check', 'darja-rihla-bot-abip-check', $do_check, __( 'Look up the score of a flagged IP', 'darja-rihla-shield' ) ); ?>
 		<div class="darja-rihla-field-row">
 			<label for="darja-rihla-bot-abip-threshold"><?php echo esc_html__( 'Score threshold (0-100)', 'darja-rihla-shield' ); ?></label>
 			<input type="number" id="darja-rihla-bot-abip-threshold" name="<?php echo esc_attr( $base . '[abuseipdb_threshold]' ); ?>" value="<?php echo esc_attr( (string) $threshold ); ?>" min="1" max="100" step="1" />
 		</div>
+		</details>
 		<?php
 	}
 
@@ -256,7 +282,11 @@ class Darja_Rihla_Shield_Module_Bot_Defense {
 		}
 
 		if ( $log_id && class_exists( 'Darja_Rihla_Shield_AbuseIPDB' ) && Darja_Rihla_Shield_AbuseIPDB::auto_report_enabled() && Darja_Rihla_Shield_AbuseIPDB::is_auto_reportable( $type ) ) {
-			Darja_Rihla_Shield_AbuseIPDB::report_log_id( (int) $log_id );
+			// Use the live request IP. The stored log value may be masked.
+			$ok = Darja_Rihla_Shield_AbuseIPDB::report( $ip, $type, '' );
+			if ( $ok && class_exists( 'Darja_Rihla_Shield_Logger' ) ) {
+				Darja_Rihla_Shield_Logger::mark_reported( (int) $log_id );
+			}
 		}
 	}
 
@@ -287,16 +317,22 @@ class Darja_Rihla_Shield_Module_Bot_Defense {
 	 * @return mixed
 	 */
 	public static function setting( $key, $fallback = null ) {
-		if ( ! class_exists( 'Darja_Rihla_Shield_Plugin' ) ) {
-			return $fallback;
+		if ( class_exists( 'Darja_Rihla_Shield_Plugin' ) ) {
+			$plugin = Darja_Rihla_Shield_Plugin::current();
+			if ( $plugin && $plugin->settings() ) {
+				return $plugin->settings()->get_value( 'bot_defense', $key, $fallback );
+			}
 		}
 
-		$plugin = Darja_Rihla_Shield_Plugin::instance();
-		if ( ! $plugin || ! $plugin->settings() ) {
-			return $fallback;
+		if ( class_exists( 'Darja_Rihla_Shield_Settings' ) && function_exists( 'get_option' ) ) {
+			$saved  = get_option( Darja_Rihla_Shield_Settings::OPTION, array() );
+			$merged = Darja_Rihla_Shield_Settings::merge_defaults( is_array( $saved ) ? $saved : array() );
+			if ( isset( $merged['bot_defense'] ) && is_array( $merged['bot_defense'] ) && array_key_exists( $key, $merged['bot_defense'] ) ) {
+				return $merged['bot_defense'][ $key ];
+			}
 		}
 
-		return $plugin->settings()->get_value( 'bot_defense', $key, $fallback );
+		return $fallback;
 	}
 
 	/**

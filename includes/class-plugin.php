@@ -205,6 +205,16 @@ class Darja_Rihla_Shield_Plugin {
 	}
 
 	/**
+	 * Returns the booted plugin, or null when it has not started yet.
+	 * Does not boot the plugin.
+	 *
+	 * @return Darja_Rihla_Shield_Plugin|null
+	 */
+	public static function current() {
+		return self::$instance;
+	}
+
+	/**
 	 * Loads the translations from the languages folder.
 	 */
 	public static function load_textdomain() {
@@ -271,6 +281,10 @@ class Darja_Rihla_Shield_Plugin {
 
 		$this->load_modules();
 		$this->boot_enabled_modules();
+
+		if ( class_exists( 'Darja_Rihla_Shield_Rest_Guard' ) ) {
+			Darja_Rihla_Shield_Rest_Guard::boot();
+		}
 
 		if ( is_admin() && class_exists( 'Darja_Rihla_Shield_Admin' ) ) {
 			$this->admin = new Darja_Rihla_Shield_Admin( $this->registry, $this->settings );
